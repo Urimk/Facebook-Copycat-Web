@@ -1,0 +1,71 @@
+@import url('../../App.css');
+
+* {
+    overflow: hidden;
+}
+
+#background {
+    background-image: url('../../../public/backgrounds/background1.svg');
+    background-size: 3000px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    height: 100vh;
+    position: absolute;
+    width: 5000px;
+    height: 2000px;
+    right: -1400px;
+    top: -500px;
+    z-index: -1;
+  }
+
+#main_container {
+    position: absolute;
+    left: 600px;
+    top: -23px;
+    width: 400px;
+    height: 110%;
+
+    background: #FFFFFF 0% 0% no-repeat padding-box;
+    box-shadow: 2px 3px 15px #0084FF73;
+    border-radius: 30px;
+    opacity: 1;
+}
+
+#main_title {
+    position: absolute;
+    top: 120px;
+    left: 32px;
+
+    text-align: left;
+    font: normal normal bold 30px/76px Poppins;
+    letter-spacing: 1.5px;
+    color: #707070;
+    text-transform: uppercase;
+    opacity: 1;
+}
+
+.box {
+    padding: 7px;
+    width: 315px;
+
+    border: none;
+    font-family:  Poppins;
+    padding-left: 12px;
+    background: #EEEEEE 0% 0% no-repeat padding-box;
+    border-radius: 12px;
+    opacity: 1;
+}
+
+.box::placeholder {
+    font-size: 12px;
+    font-family:  Poppins;
+    font-weight: 100;
+    color: #888;
+    padding-left: 2px;
+}
+
+#username {
+    top: 225px;
+    left:30px;
+    position: absolute;
+}
