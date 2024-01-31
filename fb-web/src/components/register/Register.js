@@ -12,27 +12,19 @@ const Register = () => {
         <form>
           <input type="text" name="username" id="username" className="box" placeholder="Username" />
           <br />
-          <label>
-            Password:
-            <input type="password" name="password" />
-          </label>
+          <input type="password" name="password" id="password" className="box" placeholder="Password"/>
           <br />
-          <label>
-            Confirm Password:
-            <input type="password" name="confirmPassword" />
-          </label>
+          <input type="password" name="confirmPassword" id="confirm_pass" className="box" placeholder="Confirm Password" />
           <br />
-          <label>
-            Display Name:
-            <input type="text" name="displayName" />
-          </label>
+          <input type="text" name="displayName" id="display_name" className="box" placeholder="Display Name"/>
           <br />
-          <label>
+          <label id="upload_pic">
             Profile Picture:
-            <input type="file" accept="image/*"/>
+            <input id="upload_button" type="file" accept="image/*"/>
+            <label for="upload_button" id="inner_button">Select File</label>
           </label>
           <br />
-          <button type="submit">Register</button>
+          <button type="submit" id="register_button">Register</button>
         </form>
       </div>
     </div>
