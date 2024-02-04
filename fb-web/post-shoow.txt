@@ -1,0 +1,12 @@
+ <div>
+          {posts.map((post, index) => (
+            <PostItem
+              key={index}
+              username={post.author}
+            usernameficture={post.authorFicture}
+              post={post.text}
+             date={post.Date}
+             image={post.Image}
+         />
+          ))}
+        </div>
