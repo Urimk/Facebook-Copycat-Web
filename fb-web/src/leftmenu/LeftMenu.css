@@ -1,0 +1,8 @@
+li.list-group-item{
+    border: 0;
+    background-color: transparent;
+  }
+  #left :hover{
+    background-color: blue;
+    cursor: pointer;
+  }
