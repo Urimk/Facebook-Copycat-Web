@@ -1,23 +1,40 @@
-import logo from './logo.svg';
 import './App.css';
+import Login from './components/login/Login'
+import Feed from './components/feed/Feed'
+
+import {BrowserRouter, Routes, Route, Link} from 'react-router-dom';
 
 function App() {
+  
+  var username = ""
+  var users = [{'username': 'Rom', 'password': 'hakatom'}] //a working example of login info
+
+  const addUser = function(user) {
+    users.push(user)
+  }
+
+  const loginUser = function(loginInfo) {
+    var result = false;
+    users.forEach(user => {
+      if ((user['username'] == loginInfo['username']) && (user['password'] == loginInfo['password'])) {
+        username = loginInfo['username']
+        result = true;
+      }
+    });
+    console.log(username)
+    return result;
+  }
+
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <BrowserRouter>
+      <Routes>
+        <Route path='/login' element={<Login loginFunc={loginUser}/>}></Route>
+        <Route path='/feed' element={<Feed user={username} />}></Route>
+        <Route path='/register'></Route>
+      </Routes>
+      </BrowserRouter>
     </div>
   );
 }
