@@ -3,6 +3,8 @@ import Login from './components/login/Login'
 import Feed from './components/feed/Feed'
 
 import {BrowserRouter, Routes, Route, Link} from 'react-router-dom';
+import React from 'react';
+import Register from './components/register/Register';
 
 function App() {
   
@@ -32,11 +34,11 @@ function App() {
       <Routes>
         <Route path='/login' element={<Login loginFunc={loginUser}/>}></Route>
         <Route path='/feed' element={<Feed user={username} />}></Route>
-        <Route path='/register'></Route>
+        <Route path='/register' element={<Register/>}></Route>
       </Routes>
       </BrowserRouter>
     </div>
   );
-}
+};
 
 export default App;

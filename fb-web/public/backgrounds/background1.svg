@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3620.788" height="2611.669" viewBox="0 0 3620.788 2611.669">
+  <defs>
+    <linearGradient id="linear-gradient" x1="-0.048" y1="-0.246" x2="1.428" y2="2.206" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#0495ff"/>
+      <stop offset="1" stop-color="#a333fa"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="0.5" x2="0.5" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g id="Group_24" data-name="Group 24" transform="translate(1220.641 567.965)">
+    <rect id="Rectangle_26" data-name="Rectangle 26" width="1920" height="1080" fill="url(#linear-gradient)"/>
+    <rect id="Rectangle_32" data-name="Rectangle 32" width="239" height="1918.545" transform="translate(1955.386 -76.524) rotate(54)" opacity="0.12" fill="url(#linear-gradient-2)" style="mix-blend-mode: color-dodge;isolation: isolate"/>
+    <rect id="Rectangle_33" data-name="Rectangle 33" width="113.209" height="2201.71" transform="translate(1769.41 -141.197) rotate(54)" opacity="0.12" fill="url(#linear-gradient-2)" style="mix-blend-mode: color-dodge;isolation: isolate"/>
+    <rect id="Rectangle_37" data-name="Rectangle 37" width="113.209" height="2201.71" transform="matrix(0.574, 0.819, -0.819, 0.574, 1617.301, -556.784)" opacity="0.12" fill="url(#linear-gradient-2)" style="mix-blend-mode: color-dodge;isolation: isolate"/>
+    <rect id="Rectangle_34" data-name="Rectangle 34" width="384.209" height="2201.71" transform="translate(2070.253 -567.965) rotate(54)" opacity="0.34" fill="url(#linear-gradient-2)" style="mix-blend-mode: overlay;isolation: isolate"/>
+    <rect id="Rectangle_35" data-name="Rectangle 35" width="384.209" height="2201.71" transform="matrix(-0.559, -0.829, 0.829, -0.559, -1005.794, 1314.853)" opacity="0.34" fill="url(#linear-gradient-2)" style="mix-blend-mode: overlay;isolation: isolate"/>
+    <rect id="Rectangle_36" data-name="Rectangle 36" width="384.209" height="2201.71" transform="matrix(-0.559, -0.829, 0.829, -0.559, 574.847, 2043.705)" opacity="0.34" fill="url(#linear-gradient-2)" style="mix-blend-mode: overlay;isolation: isolate"/>
+    <g id="Ellipse_28" data-name="Ellipse 28" transform="translate(453 -100)" fill="none" stroke="#fff" stroke-width="4">
+      <circle cx="141.5" cy="141.5" r="141.5" stroke="none"/>
+      <circle cx="141.5" cy="141.5" r="139.5" fill="none"/>
+    </g>
+    <g id="Ellipse_29" data-name="Ellipse 29" transform="translate(1133 464)" fill="none" stroke="#fff" stroke-width="4">
+      <circle cx="229.5" cy="229.5" r="229.5" stroke="none"/>
+      <circle cx="229.5" cy="229.5" r="227.5" fill="none"/>
+    </g>
+    <g id="Ellipse_24" data-name="Ellipse 24" transform="translate(-282 465)" fill="none" stroke="#fff" stroke-width="8">
+      <circle cx="249" cy="249" r="249" stroke="none"/>
+      <circle cx="249" cy="249" r="245" fill="none"/>
+    </g>
+    <g id="Ellipse_26" data-name="Ellipse 26" transform="translate(1770 139)" fill="none" stroke="#fff" stroke-width="8">
+      <circle cx="249" cy="249" r="249" stroke="none"/>
+      <circle cx="249" cy="249" r="245" fill="none"/>
+    </g>
+    <g id="Ellipse_25" data-name="Ellipse 25" transform="translate(69.072 737.906) rotate(-17)" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="20 15">
+      <circle cx="148.5" cy="148.5" r="148.5" stroke="none"/>
+      <circle cx="148.5" cy="148.5" r="144.5" fill="none"/>
+    </g>
+    <g id="Ellipse_27" data-name="Ellipse 27" transform="translate(1522.727 735.734) rotate(-17)" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="20 20">
+      <circle cx="88.5" cy="88.5" r="88.5" stroke="none"/>
+      <circle cx="88.5" cy="88.5" r="84.5" fill="none"/>
+    </g>
+    <g id="Group_16" data-name="Group 16" transform="translate(1633.234 731.857)">
+      <path id="Icon_ionic-ios-checkmark" data-name="Icon ionic-ios-checkmark" d="M71.858,17.741l-5.047-5.19a1.085,1.085,0,0,0-.8-.344h0a1.041,1.041,0,0,0-.8.344L30.221,47.793,17.489,35.061a1.109,1.109,0,0,0-1.606,0l-5.1,5.1a1.143,1.143,0,0,0,0,1.635L26.837,57.858a5.079,5.079,0,0,0,3.355,1.635,5.321,5.321,0,0,0,3.326-1.577h.029l38.34-38.54A1.226,1.226,0,0,0,71.858,17.741Z" transform="translate(-10.434 -12.206)" fill="#fff"/>
+      <path id="Icon_ionic-ios-checkmark-2" data-name="Icon ionic-ios-checkmark" d="M67.308,17.741l-5.047-5.19a1.085,1.085,0,0,0-.8-.344h0a1.041,1.041,0,0,0-.8.344L25.671,47.793l-7.208-6.818a1.109,1.109,0,0,0-1.606,0l-5.1,5.1a1.143,1.143,0,0,0,0,1.635L22.287,57.858a5.079,5.079,0,0,0,3.355,1.635,5.321,5.321,0,0,0,3.326-1.577H29l38.34-38.54A1.226,1.226,0,0,0,67.308,17.741Z" transform="translate(28.131 -12.206)" fill="#fff"/>
+    </g>
+  </g>
+</svg>

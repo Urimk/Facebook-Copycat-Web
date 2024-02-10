@@ -41,7 +41,7 @@ const Login = ({loginFunc}) => {
           <br />
         </form>
         <button id="login_button" onClick={attemptLogin}>Login</button>
-        <button type='button' id='register_button'>Register</button>
+        <button type='button' id='go_register_button'>Register</button>
       </div>
     </div>
   );
