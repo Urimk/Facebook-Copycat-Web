@@ -2,3 +2,31 @@ li.list-group-item{
     border: 3;
     background-color: transparent;
   }
+  #small{
+    font-size: small;
+
+  }
+  #ul{
+    background-color: white;
+    margin-top: 50px;
+    padding: 30px;
+    border-radius: 20px;
+    border: 3px solid #ddd; 
+    max-width: 75%;
+    height: 20%;
+    margin: auto; 
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+  }
+  #img{
+    width: 150px; /* Set the width and height of the circular image */
+    height: 150px;
+    border-radius: 50%; /* Make the border-radius 50% to create a circular shape */
+    overflow: hidden;
+  }
+  #list{
+    border-bottom: 1px solid gray
+  }
+ 

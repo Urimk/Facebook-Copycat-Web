@@ -1,0 +1,67 @@
+#remove{
+   
+        position: "absolute",
+        top: "5px",
+        right: "5px",
+        cursor: "pointer",
+        background-color: "transparent",
+        border: "none",
+        padding: "0",
+        font-Size: "16px",
+        color: "#888",
+   
+}
+#post{
+    
+        background-Color: "white";
+        padding: "10px";
+        border-Radius: "10px";
+        border: "1px solid #ddd";
+        max-Width: "75%";
+        height: "25%";
+        margin: "auto";
+        margin-Bottom: "20px";
+        display: "flex";
+        flex-Direction: "column";
+        justify-Content: "center";
+     
+}
+#list{
+    border-bottom: 1px solid gray
+}
+    .like-buttons-container {
+  display: flex;
+}
+
+.like-button {
+  background-color: transparent;
+  color: #4267B2; /* Facebook's primary color */
+  border: none;
+  border-radius: 20px;
+  padding: 4px 8px;
+  margin-right: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.button-container {
+        display: flex;
+        justify-content: space-between
+      }
+      
+      .like-button {
+        display: inline-block;
+        flex-grow: 1; /* Allow buttons to grow and take equal space */
+      }
+      
+      /* Align icons and text to the center */
+      .like-button .icon {
+        display: flex;
+        align-items: center;
+      }
+      
+      /* Add space between icon and text */
+      .like-button .icon i {
+        margin-right: 5px;
+      }

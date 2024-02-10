@@ -1,27 +1,70 @@
-import './AddPost.css'
-function AddPost(){
-    return(
-        <ul class="list-group" style={{ backgroundColor: 'white',marginTop: '20px', padding: '30px', borderRadius: '20px' ,border: '1px solid #ddd'
-        ,maxWidth: '75%', height: '20%', margin: 'auto', marginBottom: '20px', display: 'flex',flexDirection: 'column',
-        justifyContent: 'center'}}>
-          <li class="list-group-item d-flex align-items-center">
-            <form className="d-flex me-auto p-3" role="search">
-              <input
-                className="form-control form-control-lg"
-                type="text"
-                placeholder="what your mind?"
-                aria-label=".form-control-lg example"
-                style={{ tabSize:'75%',backgroundColor: "#f5f5f5" }}
+import React, { useState } from 'react';
+import './AddPost.css';
+import messi from './messi.webp';
+import AddPostModal from './AddpostModal'; // Correct import statement
+
+function AddPost({ PostList, setPostList }) {
+  const [showModal, setShowModal] = useState(false);
+
+  const openModal = () => {
+    setShowModal(true);
+  };
+
+  const closeModal = () => {
+    setShowModal(false);
+  };
+
+  const handleAddPost = (newPost) => {
+    setPostList([...PostList, newPost]);
+    closeModal(); 
+  };
+
+
+  return (
+    <div>
+      <ul id="ul" className="list-group">
+        <li id="list" className="list-group-item d-flex align-items-center">
+          <form className="d-flex me-auto p-3" role="search">
+            <div>
+              <img
+                id="img"
+                src={messi}
+                className="card-img-bottom"
+                alt="..."
+                style={{ maxWidth: "50%", height: "auto" }}
               />
-            </form>
-          </li>
-          <li class="list-group-item d-flex justify-content-between align-items-center"
-          style={{border: '1px solid #ddd', fontSize: '14px'  }} >
-            <i class="bi bi-camera-video-fill"> Live video </i>
-            <i class="bi bi-file-earmark-image"> photo/ficture</i>
-            <i class="bi bi-emoji-smile-fill "> feelings/acticity</i>
-          </li>
-        </ul>
-    );
-}export default AddPost
+            </div>
+            <input
+              className="form-control form-control-lg"
+              type="text"
+              placeholder="What's on your mind?"
+              aria-label=".form-control-lg example"
+              style={{ tabSize: "75%", backgroundColor: "#f5f5f5" }}
+              disabled
+            />
+          </form>
+          
+          <div
+            style={{ display: "flex", justifyContent: "space-between" }}
+            className="button-container"
+          >
+            <button 
+              onClick={openModal} 
+              style={{ color: "", marginRight: "0px", fontSize: "15px" }}
+              className="like-button"
+            >
+              <span className="icon">
+                <i className="bi bi-share"></i>
+              </span>{" "}
+              Add
+            </button>
+          </div>
+          {showModal && <AddPostModal closeModal={closeModal} handleAddPost={handleAddPost} id={PostList.lentgh}/>}
+        </li>
+      </ul>
+    </div>
+  );
+}
+
+export default AddPost;
   
