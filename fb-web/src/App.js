@@ -1,10 +1,12 @@
 import './App.css';
 import Login from './components/login/Login'
+import Register from './components/register/Register';
 import Feed from './components/feed/Feed'
 
 import {BrowserRouter, Routes, Route, Link} from 'react-router-dom';
 import React from 'react';
-import Register from './components/register/Register';
+
+
 
 function App() {
   
@@ -13,6 +15,14 @@ function App() {
 
   const addUser = function(user) {
     users.push(user)
+  }
+
+  const doesUserExist = function(usernameToCheck) {
+    return users.some((user) => user.username === usernameToCheck);
+  }
+
+  const getUsersNum = function() {
+    return users.length;
   }
 
   const loginUser = function(loginInfo) {
@@ -34,7 +44,7 @@ function App() {
       <Routes>
         <Route path='/login' element={<Login loginFunc={loginUser}/>}></Route>
         <Route path='/feed' element={<Feed user={username} />}></Route>
-        <Route path='/register' element={<Register/>}></Route>
+        <Route path='/register' element={<Register addUser={addUser} doesUserExist={doesUserExist} getUsersNum={getUsersNum} />} />
       </Routes>
       </BrowserRouter>
     </div>
@@ -42,3 +52,5 @@ function App() {
 };
 
 export default App;
+
+

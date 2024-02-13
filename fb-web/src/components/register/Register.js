@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './register.css';
 import {
   validateUsername,
@@ -7,7 +8,10 @@ import {
   validateDisplayName,
 } from './validations.js';
 
-const Register = () => {
+
+
+const Register = ({ doesUserExist, getUsersNum, addUser }) => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     userName: '',
     userPass: '',
@@ -20,8 +24,14 @@ const Register = () => {
   const [errors, setErrors] = useState({});
   const [showPopup, setShowPopup] = useState(false);
 
+
   const handleChange = (e) => {
     const { name, value } = e.target;
+    
+    if (name === 'userName' && errors.userNameError) {
+      setErrors((prevErrors) => ({ ...prevErrors, userNameError: '' }));
+    }
+
     setFormData((prevData) => ({ ...prevData, [name]: value }));
   };
 
@@ -66,16 +76,15 @@ const Register = () => {
     if (Object.values(errors).some((error) => error !== '')) {
       setShowPopup(true);
     } else {
-      //const users = JSON.parse(UsersDB.getAllUsers()) || [];
-      const users = []; // DELETE
-      const isUsernameTaken = users.some((user) => user.userName === formData.userName);
-
-      if (isUsernameTaken) {
+  console.log(doesUserExist(formData.userName));
+      if (doesUserExist(formData.userName)) {
         setShowPopup(true);
         setErrors({ userNameError: 'Username is already taken' });
       } else {
-        const newUser = { ...formData, usedId: users.length + 1 };
-        //UsersDB.addUser(newUser);
+        const newUser = { ...formData, usedId: getUsersNum() + 1 };
+        addUser(newUser); 
+
+        navigate('/login');
 
         setFormData({
           userName: '',
