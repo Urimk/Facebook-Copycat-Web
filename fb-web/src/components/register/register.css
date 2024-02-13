@@ -2,6 +2,7 @@
 
 * {
     overflow: hidden;
+    font-size: 1vw;
 }
 
 #background {
@@ -147,3 +148,60 @@
     transition: background-color 0.3s;
 
 }
+
+.error {
+    position: relative;
+    color: #FF0000;
+    font-family:  Poppins;
+    font-size: 0.8vw; /* Adjust font size as needed */
+    top: 77%; /* Adjust the top position as needed */
+    left: 7%; /* Adjust the left position as needed */
+}
+
+/* Add these styles to your existing CSS file or style tag */
+
+.popup {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+    z-index: 1000; /* Higher z-index to bring it in front of the page content */
+  }
+  
+  .popup-content {
+    background: #fff;
+    padding: 3vw;
+    border-radius: 2vw;
+    box-shadow: 0 0 2vw rgba(0, 0, 0, 0.1);
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+  }
+    
+  .error-text {
+    color: red;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .close {
+    background-color: #0084FF;
+    color: #fff;
+    padding: 1vw;
+    line-height: 0.1vw;
+    border-radius: 1vw;
+    border-style: none;
+    cursor: pointer;
+    font-size: 1vw;
+    transition: background-color 0.3s;
+  }
+
+  .close:hover {
+    background-color: #0066cc;
+  }
+  
+
+
