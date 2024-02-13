@@ -66,7 +66,8 @@ const Register = () => {
     if (Object.values(errors).some((error) => error !== '')) {
       setShowPopup(true);
     } else {
-      const users = JSON.parse(UsersDB.getAllUsers()) || [];
+      //const users = JSON.parse(UsersDB.getAllUsers()) || [];
+      const users = []; // DELETE
       const isUsernameTaken = users.some((user) => user.userName === formData.userName);
 
       if (isUsernameTaken) {
@@ -74,7 +75,7 @@ const Register = () => {
         setErrors({ userNameError: 'Username is already taken' });
       } else {
         const newUser = { ...formData, usedId: users.length + 1 };
-        UsersDB.addUser(newUser);
+        //UsersDB.addUser(newUser);
 
         setFormData({
           userName: '',
@@ -100,7 +101,7 @@ const Register = () => {
         <form onSubmit={handleSubmit}>
           <input
             type="text"
-            name="username"
+            name="userName"
             id="username"
             className="box"
             placeholder="Username"
@@ -111,7 +112,7 @@ const Register = () => {
           <br />
           <input
             type="password"
-            name="password"
+            name="userPass"
             id="password"
             className="box"
             placeholder="Password"
@@ -133,7 +134,7 @@ const Register = () => {
           <br />
           <input
             type="text"
-            name="display_name"
+            name="userNick"
             id="display_name"
             className="box"
             placeholder="Display Name"
