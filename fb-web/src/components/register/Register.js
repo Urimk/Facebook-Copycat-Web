@@ -9,10 +9,12 @@ import {
 
 const Register = () => {
   const [formData, setFormData] = useState({
-    username: '',
-    password: '',
+    userName: '',
+    userPass: '',
     confirmPassword: '',
-    displayName: '',
+    userNick: '',
+    userPfp: null,
+
   });
 
   const [errors, setErrors] = useState({});
@@ -23,21 +25,32 @@ const Register = () => {
     setFormData((prevData) => ({ ...prevData, [name]: value }));
   };
 
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setFormData((prevData) => ({ ...prevData, userPfp: reader.result }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const handleBlur = (e) => {
     const { name, value } = e.target;
     let error = '';
 
     switch (name) {
-      case 'username':
+      case 'userName':
         error = validateUsername(value) ? '' : 'Username must contain only letters and numbers and shorter than 16 characters';
         break;
-      case 'password':
+      case 'userPass':
         error = validatePassword(value) ? '' : 'Password must have an uppercase letter and a number';
         break;
       case 'confirmPassword':
-        error = validateConfirmPassword(formData.password, value) ? '' : 'Passwords do not match';
+        error = validateConfirmPassword(formData.userPass, value) ? '' : 'Passwords do not match';
         break;
-      case 'displayName':
+      case 'userNick':
         error = validateDisplayName(value) ? '' : 'Display name must contain only letters and numbers and shorter than 16 characters';
         break;
       default:
@@ -53,12 +66,27 @@ const Register = () => {
     if (Object.values(errors).some((error) => error !== '')) {
       setShowPopup(true);
     } else {
-      // Your existing submission logic...
+      const users = JSON.parse(UsersDB.getAllUsers()) || [];
+      const isUsernameTaken = users.some((user) => user.userName === formData.userName);
 
-      // Reset errors
+      if (isUsernameTaken) {
+        setShowPopup(true);
+        setErrors({ userNameError: 'Username is already taken' });
+      } else {
+        const newUser = { ...formData, usedId: users.length + 1 };
+        UsersDB.addUser(newUser);
+
+        setFormData({
+          userName: '',
+          userPass: '',
+          confirmPassword: '',
+          userNick: '',
+          userPfp: null,
+        });
       setErrors({});
-    }
-  };
+      }
+    };
+  }
 
   const closePopup = () => {
     setShowPopup(false);
@@ -76,7 +104,7 @@ const Register = () => {
             id="username"
             className="box"
             placeholder="Username"
-            value={formData.username}
+            value={formData.userName}
             onChange={handleChange}
             onBlur={handleBlur}
           />
@@ -87,7 +115,7 @@ const Register = () => {
             id="password"
             className="box"
             placeholder="Password"
-            value={formData.password}
+            value={formData.userPass}
             onChange={handleChange}
             onBlur={handleBlur}
           />
@@ -105,22 +133,27 @@ const Register = () => {
           <br />
           <input
             type="text"
-            name="displayName"
+            name="display_name"
             id="display_name"
             className="box"
             placeholder="Display Name"
-            value={formData.displayName}
+            value={formData.userNick}
             onChange={handleChange}
             onBlur={handleBlur}
           />
           <br />
           <label id="upload_pic">
-            Profile Picture:
-            <input id="upload_button" type="file" accept="image/*" />
+          Profile Picture:
+            <input id="upload_button" type="file" accept="image/*" onChange={handleFileChange} />
             <label htmlFor="upload_button" id="inner_button">
               Select File
             </label>
           </label>
+          {formData.userPfp && (
+            <div>
+              <img id="pfp_preview" src={formData.userPfp} alt="Profile Preview"/>
+            </div>
+          )}
           <br />
           <button type="submit" id="register_button">
             Register
