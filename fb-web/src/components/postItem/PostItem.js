@@ -5,12 +5,13 @@ import { ReactComponent as ShareBtn } from '../../postactions/share-svgrepo-com.
 import { ReactComponent as RemoveBtn } from '../../postactions/trash-xmark-alt-svgrepo-com.svg'
 import { ReactComponent as EditBtn } from '../../postactions/edit-svgrepo-com.svg'
 import CommentItem from '../commentItem/CommentItem'
+import SubmitComment from '../submitComment/SubmitComment'
 
 const loadComments = (comment, postId, removeComment, index) => {
     return <CommentItem comment={comment} postId={postId} removeComment={removeComment} key={index}/>
 }
 
-const PostItem = ({post, removePost, removeComment}) => {
+const PostItem = ({post, removePost, removeComment, addComment}) => {
     const postId = post.postId;
     return (
         <div className="post">
@@ -25,17 +26,19 @@ const PostItem = ({post, removePost, removeComment}) => {
             <div className="postContent">
                 <image src={post.img}></image>
                 <div className="postString">{post.content}</div>
-            </div>
-            <div>
+                <div>
                 <LikeBtn className="likeBtn button"/>
                 <ShareBtn className="shareBtn button"/>
             </div>
+            </div>
+
             <div className="comments">
             {    
             post.comments.map((comment, index) => {
                 return loadComments(comment, postId, removeComment, index);
                 })}
             </div>
+            <SubmitComment addComment={addComment} postId={postId}/>
 
         </div>
     );

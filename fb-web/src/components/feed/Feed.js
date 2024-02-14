@@ -8,12 +8,12 @@ import SubmitPost from "../submitPost/SubmitPost";
 
 
 
-const Feed = ({posts, addPost, removePost, editPost, removeComment}) => {
+const Feed = ({posts, addPost, removePost, editPost, removeComment, addComment}) => {
     const { state } = useLocation();
     const username = state ? state.username : null;
 
 const loadPosts = (post, index) => {
-    return <PostItem post={post} removePost={removePost} removeComment={removeComment} key={index}/>
+    return <PostItem post={post} removePost={removePost} removeComment={removeComment} addComment={addComment} key={index}/>
 }
 
     if (username) {

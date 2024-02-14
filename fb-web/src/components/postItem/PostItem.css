@@ -119,16 +119,3 @@
   top: 5px;
   right: 50px;
 }
-
-/* Like and share button positions - adjusted based on feedback */
-.post .likeBtn {
-  position: absolute;
-  bottom: 4px; 
-  right: 80px;
-}
-
-.post .shareBtn {
-  position: absolute;
-  bottom: 4px; 
-  right: 20px;
-}
