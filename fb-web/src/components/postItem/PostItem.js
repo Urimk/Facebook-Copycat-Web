@@ -1,0 +1,44 @@
+import React from "react";
+import './PostItem.css'
+import { ReactComponent as LikeBtn } from '../../postactions/like-svgrepo-com.svg'
+import { ReactComponent as ShareBtn } from '../../postactions/share-svgrepo-com.svg'
+import { ReactComponent as RemoveBtn } from '../../postactions/trash-xmark-alt-svgrepo-com.svg'
+import { ReactComponent as EditBtn } from '../../postactions/edit-svgrepo-com.svg'
+import CommentItem from '../commentItem/CommentItem'
+
+const loadComments = (comment, postId, removeComment, index) => {
+    return <CommentItem comment={comment} postId={postId} removeComment={removeComment} key={index}/>
+}
+
+const PostItem = ({post, removePost, removeComment}) => {
+    const postId = post.postId;
+    return (
+        <div className="post">
+            <div>
+                <div className="date">{post.time.year}</div>
+                <EditBtn className="postAction editBtn button"/>
+                <RemoveBtn className="postAction removeBtn button"
+                            onClick={() => removePost(post.postId)}/>
+                <div>{post.authorName}</div>
+                <div>author pfp</div>
+            </div>
+            <div className="postContent">
+                <image src={post.img}></image>
+                <div className="postString">{post.content}</div>
+            </div>
+            <div>
+                <LikeBtn className="likeBtn button"/>
+                <ShareBtn className="shareBtn button"/>
+            </div>
+            <div className="comments">
+            {    
+            post.comments.map((comment, index) => {
+                return loadComments(comment, postId, removeComment, index);
+                })}
+            </div>
+
+        </div>
+    );
+}
+
+export default PostItem;
