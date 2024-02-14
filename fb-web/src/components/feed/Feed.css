@@ -1,0 +1,85 @@
+/* Feed.css */
+
+/* Styling for the entire Feed component */
+.feed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background-color: #eff2f5; /* Blueish gray background color for the entire page */
+  height: 100vh; /* Set full viewport height */
+}
+
+/* Styling for the Facebook logo */
+.logo {
+  font-size: 72px; /* Adjust the font size as needed */
+  font-weight: bold;
+  color: #1877f2; /* Facebook blue color */
+  margin-bottom: 10px; /* Add spacing between logo and profile picture */
+}
+
+/* Styling for the profile picture */
+.pfp-image {
+  max-width: 50px; /* Adjust the size as needed */
+  border-radius: 50%; /* Make it circular */
+  margin-top: 10px; /* Adjust the margin as needed */
+}
+
+/* Styling for the top right buttons */
+.topRightButtons {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Styling for the logout and night mode buttons */
+.logoutBtn,
+.nightModeBtn {
+  width: 30px; /* Adjust the width as needed */
+  height: 30px; /* Adjust the height as needed */
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+/* Additional styles for the logout button */
+.logoutBtn {
+  fill: #007bff; /* Example color for a filled logout icon */
+}
+
+/* Additional styles for the night mode button */
+.nightModeBtn {
+  fill: #000; /* Example color for a filled moon icon */
+}
+
+/* Styling for the submit post form*/
+.submitPost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 800px; /* Set a maximum width for the posts */
+  width: 100%; /* Make the posts take the full width */
+}
+
+/* Styling for the container of posts */
+.posts {
+  flex-direction: column;
+  align-items: center;
+  max-width: 800px; /* Set a maximum width for the posts */
+  width: 100%; /* Make the posts take the full width */
+  overflow-y: auto; /* Enable vertical scrolling */
+  max-height: calc(100vh - 200px); /* Adjust the max-height based on your design */
+  padding-right: 10px;
+}
+
+
+/* Styling for the individual post items */
+.post {
+  width: 100%; /* Make the post take the full width of its container */
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  background-color: #fff; /* White background color for posts */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
