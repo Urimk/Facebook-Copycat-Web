@@ -18,7 +18,6 @@ const loadPosts = (post, index) => {
 
     if (username) {
         return (<div className="feed">
-            <div className="username">{username}</div>
             <div className="logo">Facebook</div>
             <SubmitPost className="submitPost" addPost={addPost}/>
             <image className="pfp-image" src='../../pfp1.png'/>
