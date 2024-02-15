@@ -43,8 +43,7 @@ function App() {
       const updatedComments = updatedPost.comments
       updatedComments.push(comment)
       updatedPost.comments = updatedComments;
-      const updatedPosts = postsList.filter(post => post.postId != postIdToChange)
-      setPostList([...updatedPosts, updatedPost])
+      editPost(updatedPost)
     }
 
   }
@@ -54,8 +53,7 @@ function App() {
     if (updatedPost) {
       const updatedComments = updatedPost.comments.filter(comment => comment.commentId != commentId)
       updatedPost.comments = updatedComments;
-      const updatedPosts = postsList.filter(post => post.postId != postIdToChange)
-      setPostList([...updatedPosts, updatedPost])
+      editPost(updatedPost)
     }
   }
 
