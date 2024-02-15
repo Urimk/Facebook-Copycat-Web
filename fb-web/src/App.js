@@ -4,7 +4,7 @@ import Register from './components/register/Register';
 import Feed from './components/feed/Feed'
 import posts from './db'
 
-import {BrowserRouter, Routes, Route, Link} from 'react-router-dom';
+import {BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
 import React, { useState } from 'react';
 
 function App() {
@@ -101,6 +101,7 @@ function App() {
         <Route path='/login' element={<Login loginFunc={loginUser} nightMode={nightMode}/>}></Route>
         <Route path='/register' element={<Register addUser={addUser} doesUserExist={doesUserExist} getUsersNum={getUsersNum} nightMode={nightMode}/>}/>
         <Route path='/feed' element={<Feed posts={postsList} addPost={addPost} removePost={removePost} editPost={editPost} removeComment={removeComment} addComment={addComment} editComment={editComment} nightMode={nightMode} changeNightMode={changeNightMode}/>}></Route>
+        <Route path='/' element={<Navigate to={'/login'}/>}/>
       </Routes>
       </BrowserRouter>
     </div>

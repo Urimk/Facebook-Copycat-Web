@@ -170,3 +170,14 @@
   height: 50%;
 }
 
+/* Additional styles for the share button */
+.copyBtn{
+  transition: fill 0.2s ease-in-out; /* Add hover effect */
+  margin-right: 5px;
+}
+
+.copyBtn:hover {
+  fill: #4CAF50; /* Change hover color */
+}
+
+
