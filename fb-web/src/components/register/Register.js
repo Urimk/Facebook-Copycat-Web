@@ -17,17 +17,17 @@ const Register = ({ doesUserExist, getUsersNum, addUser, nightMode }) => {
     userPass: '',
     confirmPassword: '',
     userNick: '',
-    userPfp: null,
+    userPfp: '',
 
   });
 
   const [errors, setErrors] = useState({});
   const [showPopup, setShowPopup] = useState(false);
-
+  const [pfpImageUrl, setPfpImageUrl] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    
+
     if (name === 'userName' && errors.userNameError) {
       setErrors((prevErrors) => ({ ...prevErrors, userNameError: '' }));
     }
@@ -35,16 +35,13 @@ const Register = ({ doesUserExist, getUsersNum, addUser, nightMode }) => {
     setFormData((prevData) => ({ ...prevData, [name]: value }));
   };
 
-  const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setFormData((prevData) => ({ ...prevData, userPfp: reader.result }));
-      };
-      reader.readAsDataURL(file);
-    }
+  // After handling the image upload save the image locally
+  const handleImageUpload = (event) => {
+    const file = event.target.files[0];
+    const imageUrl = URL.createObjectURL(file);
+    setPfpImageUrl(imageUrl);
   };
+
 
   const handleBlur = (e) => {
     const { name, value } = e.target;
@@ -76,14 +73,14 @@ const Register = ({ doesUserExist, getUsersNum, addUser, nightMode }) => {
     if (Object.values(errors).some((error) => error !== '')) {
       setShowPopup(true);
     } else {
-  console.log(doesUserExist(formData.userName));
+      console.log(doesUserExist(formData.userName));
       if (doesUserExist(formData.userName)) {
         setShowPopup(true);
         setErrors({ userNameError: 'Username is already taken' });
       } else {
-        const newUser = { ...formData, userId: getUsersNum() + 1 };
+        const newUser = { ...formData, userId: getUsersNum() + 1 , userPfp: pfpImageUrl};
         console.log(newUser)
-        addUser(newUser); 
+        addUser(newUser);
 
         navigate('/login');
 
@@ -92,9 +89,9 @@ const Register = ({ doesUserExist, getUsersNum, addUser, nightMode }) => {
           userPass: '',
           confirmPassword: '',
           userNick: '',
-          userPfp: null,
+          userPfp: '',
         });
-      setErrors({});
+        setErrors({});
       }
     };
   }
@@ -106,8 +103,8 @@ const Register = ({ doesUserExist, getUsersNum, addUser, nightMode }) => {
   return (
     <div>
       <div id="background"></div>
-      <div id="main_container" style={{background: nightMode ? '#0060df' : ''}}>
-        <h2 id="main_title" style={{color: nightMode ? '#000' : ''}}>Register</h2>
+      <div id="main_container" style={{ background: nightMode ? '#0060df' : '' }}>
+        <h2 id="main_title" style={{ color: nightMode ? '#000' : '' }}>Register</h2>
         <form onSubmit={handleSubmit}>
           <input
             type="text"
@@ -118,7 +115,7 @@ const Register = ({ doesUserExist, getUsersNum, addUser, nightMode }) => {
             value={formData.userName}
             onChange={handleChange}
             onBlur={handleBlur}
-            style={{background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : ''}}
+            style={{ background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : '' }}
           />
           <br />
           <input
@@ -130,7 +127,7 @@ const Register = ({ doesUserExist, getUsersNum, addUser, nightMode }) => {
             value={formData.userPass}
             onChange={handleChange}
             onBlur={handleBlur}
-            style={{background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : ''}}
+            style={{ background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : '' }}
           />
           <br />
           <input
@@ -142,7 +139,7 @@ const Register = ({ doesUserExist, getUsersNum, addUser, nightMode }) => {
             value={formData.confirmPassword}
             onChange={handleChange}
             onBlur={handleBlur}
-            style={{background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : ''}}
+            style={{ background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : '' }}
           />
           <br />
           <input
@@ -154,19 +151,19 @@ const Register = ({ doesUserExist, getUsersNum, addUser, nightMode }) => {
             value={formData.userNick}
             onChange={handleChange}
             onBlur={handleBlur}
-            style={{background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : ''}}
+            style={{ background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : '' }}
           />
           <br />
           <label id="upload_pic">
-          Profile Picture:
-            <input id="upload_button" type="file" accept="image/*" onChange={handleFileChange} />
+            Profile Picture:
+            <input id="upload_button" type="file" accept="image/*" onChange={handleImageUpload} />
             <label htmlFor="upload_button" id="inner_button">
               Select File
             </label>
           </label>
-          {formData.userPfp && (
+          {pfpImageUrl && (
             <div>
-              <img id="pfp_preview" src={formData.userPfp} alt="Profile Preview"/>
+              <img id="pfp_preview" src={pfpImageUrl}/>
             </div>
           )}
           <br />

@@ -39,7 +39,7 @@ const SubmitComment = ({ addComment, connectedUser, postId, nightMode }) => {
           style={{background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : ''}}
         ></textarea>
         <EnterBtn type="submit" className="submitCommentButton" onClick={handleSubmit}
-        style={{'background-color': nightMode ? 'transparent' : '', color: nightMode ? '#FFF' : ''}}/>
+        style={{'backgroundColor': nightMode ? 'transparent' : '', color: nightMode ? '#FFF' : ''}}/>
       </form>
     </div>
   );

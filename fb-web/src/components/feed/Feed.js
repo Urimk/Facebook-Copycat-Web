@@ -5,8 +5,7 @@ import { ReactComponent as LogoutBtn } from '../../postactions/logout-2-svgrepo-
 import { ReactComponent as NightModeBtn } from '../../postactions/night-svgrepo-com.svg'
 import './Feed.css'
 import SubmitPost from "../submitPost/SubmitPost";
-import pfpimage from "../../static-posters-pfps/pfp1.png"
-
+import defaultPfp from '../../postactions/profile-picture-svgrepo-com.svg'
 
 
 const Feed = ({ posts, addPost, removePost, editPost, removeComment, addComment, editComment, nightMode, changeNightMode}) => {
@@ -27,7 +26,7 @@ const Feed = ({ posts, addPost, removePost, editPost, removeComment, addComment,
         return (<div className="feed" style={{background: nightMode ? '#0060df' : ''}}>
             <div className="logo" style={{color: nightMode ? '#000' : ''}}>Facebook</div>
             <div className="userHeader">
-                <img className="pfp-image" src={pfpimage} />
+                <img className="pfp-image" src={connectedUser.userPfp != '' ? connectedUser.userPfp: defaultPfp} />
                 <SubmitPost className="submitPost" addPost={addPost} connectedUser={connectedUser} nightMode={nightMode}/>
             </div>
             <div className="topRightButtons">

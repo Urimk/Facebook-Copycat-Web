@@ -60,7 +60,7 @@ const SubmitPost = ({ addPost, connectedUser, nightMode }) => {
 
         {postImage && (
           <div>
-            <img src={postImage} className="submitImage" alt="Uploaded Preview" />
+            <img src={postImage} className="submitImage"/>
           </div>
         )}
 

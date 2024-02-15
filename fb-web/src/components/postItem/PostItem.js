@@ -5,6 +5,7 @@ import { ReactComponent as ShareBtn } from '../../postactions/share-svgrepo-com.
 import { ReactComponent as RemoveBtn } from '../../postactions/trash-xmark-alt-svgrepo-com.svg'
 import { ReactComponent as EditBtn } from '../../postactions/edit-svgrepo-com.svg'
 import { ReactComponent as EnterBtn } from '../../postactions/send-alt-1-svgrepo-com.svg'
+import defaultPfp from '../../postactions/profile-picture-svgrepo-com.svg'
 import CommentItem from '../commentItem/CommentItem'
 import SubmitComment from '../submitComment/SubmitComment'
 
@@ -49,8 +50,8 @@ const PostItem = ({ post, removePost, editPost, removeComment, addComment, conne
                 <EditBtn className="postAction editBtn button" onClick={() => { setIsEditing(true) }} />
                 <RemoveBtn className="postAction removeBtn button"
                     onClick={() => removePost(post.postId)} />
+                <img className="posterPfp" src={post.authorPfp != "" ? post.authorPfp : defaultPfp}/>
                 <div>{post.authorName}</div>
-                <div>author pfp</div>
             </div>
             <div className="postContent" style={{background: nightMode ? '#0875af' : ''}}>
                 <image src={post.img}></image>
