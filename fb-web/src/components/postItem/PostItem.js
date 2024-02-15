@@ -54,7 +54,7 @@ const PostItem = ({ post, removePost, editPost, removeComment, addComment, conne
                 <div>{post.authorName}</div>
             </div>
             <div className="postContent" style={{background: nightMode ? '#0875af' : ''}}>
-                <image src={post.img}></image>
+                {post.img != "" ? (<img className="postImage" src={post.img}/>) : null}
                 {isEditing ? (<div><textarea className="editTextArea" value={content} onChange={handleTextAreaChange}></textarea>
                     <EnterBtn className="submitEditButton" onClick={saveEditedPost} />
                 </div>)

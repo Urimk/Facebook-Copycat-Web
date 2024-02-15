@@ -60,8 +60,7 @@
 
 /* Margin for name, date, and content string */
 .date,
-.authorInfo,
-.postString {
+.authorInfo {
   margin-bottom: 10px; /* Adjust the bottom margin as needed */
   margin-left: 10px; /* Add left margin */
 }
@@ -75,6 +74,8 @@
 
 /* Styling for the text content in post */
 .postString {
+  margin-left: 10px ;
+  margin-bottom: 10px;
   font-size: 16px;
   line-height: 1.5;
   color: #333;
@@ -162,5 +163,10 @@
 .posterPfp {
   width: 40px;
   height: 40px;
+}
+
+.postImage {
+  width: 50%;
+  height: 50%;
 }
 
