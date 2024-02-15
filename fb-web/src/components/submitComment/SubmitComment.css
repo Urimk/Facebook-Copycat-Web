@@ -17,18 +17,21 @@
 
 /* Styling for the submit button */
 .submitCommentButton {
-    width: 20px;
-    height: 20px;
+  width: 20px;
+  height: 20px;
   padding: 8px;
-  background-color: #1877f2; /* Facebook blue color */
+  background-color: #1877f2;
+  /* Facebook blue color */
   color: #fff;
   border: none;
   border-radius: 5px;
   cursor: pointer;
-  margin-left: 8px; /* Add some space between textarea and button */
+  margin-left: 8px;
+  /* Add some space between textarea and button */
   margin-right: 15px;
 }
 
 .submitCommentButton:hover {
-  background-color: #0e5a96; /* Darker shade on hover */
+  background-color: #0e5a96;
+  /* Darker shade on hover */
 }

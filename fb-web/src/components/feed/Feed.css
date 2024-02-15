@@ -18,12 +18,6 @@
   margin-bottom: 10px; /* Add spacing between logo and profile picture */
 }
 
-/* Styling for the profile picture */
-.pfp-image {
-  max-width: 50px; /* Adjust the size as needed */
-  border-radius: 50%; /* Make it circular */
-  margin-top: 10px; /* Adjust the margin as needed */
-}
 
 /* Styling for the top right buttons */
 .topRightButtons {

@@ -10,7 +10,6 @@
 
 .comment div {
   display: flex;
-  align-items: center;
   justify-content: space-between;
   margin-bottom: 8px;
 }
@@ -33,7 +32,7 @@
   color: #333;
 }
 
-.authorInfo {
+.commentAuthorInfo {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -71,4 +70,13 @@
 .likeBtn:hover,
 .shareBtn:hover {
   fill: #007bff;
+}
+
+.commenterPfp {
+  width: 30px;
+  height: 30px;
+}
+
+.commentHeader {
+  flex-direction: column;
 }

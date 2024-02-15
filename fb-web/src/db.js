@@ -17,7 +17,7 @@ const posts =
                     "year": 2010, "month": 10, "day": 2, "hour": 12,
                     "minute": 20
                 }, "edited": false, "content": "2nd comment content",
-                "authorName": "comment Author2", "authorPfp": "pfp", "commentId": 3
+                "authorName": "comment Author2", "authorPfp": "", "commentId": 3
             }]
     },
 {
