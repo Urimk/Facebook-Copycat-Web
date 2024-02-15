@@ -135,3 +135,26 @@
   top: 5px;
   right: 50px;
 }
+
+/* Styling for the submit button */
+.submitEditButton {
+    width: 20px;
+    height: 20px;
+  padding: 8px;
+  background-color: #1877f2; /* Facebook blue color */
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: 8px; /* Add some space between textarea and button */
+  margin-right: 8px;
+}
+
+.submitEditButton:hover {
+  background-color: #0e5a96; /* Darker shade on hover */
+}
+
+.editTextArea {
+  width: 91%;
+}
+

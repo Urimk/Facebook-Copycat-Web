@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { ReactComponent as EnterBtn } from '../../postactions/send-alt-1-svgrepo-com.svg'
 import './SubmitComment.css'
 
-const SubmitComment = ({ addComment, postId }) => {
+const SubmitComment = ({ addComment, connectedUser, postId }) => {
   const [commentContent, setCommentContent] = useState('');
 
   const handleContentChange = (e) => {
@@ -14,12 +14,14 @@ const SubmitComment = ({ addComment, postId }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    const currentTime = new Date();
+    const time = {year: currentTime.getFullYear(), month: currentTime.getMonth() + 1, day: currentTime.getDate(),
+      hour: currentTime.getHours(), minute: currentTime.getMinutes()}
 
     var comment = {
-        authorId: 33333333, time: "now", edited: false,
-        content: commentContent, authorName: "someone", authorPfp: ""
+        authorId: connectedUser.userId, time: time, edited: false,
+        content: commentContent, authorName: connectedUser.userNick, authorPfp: connectedUser.userPfp
     }
-    console.log("postid::: " + postId)
     addComment(comment, postId);
 
     // Reset state after submission

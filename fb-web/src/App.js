@@ -9,14 +9,15 @@ import React, { useState } from 'react';
 
 function App() {
   
-  var username = ""
-  var users = [{'username': 'Rom', 'password': 'hakatom'}] //a working example of login info
   const [postsList, setPostList] = useState(posts)
   const [postId, setPostId] = useState(20)
+  const [users, setUsers] = useState([])
+
+  console.log(postsList)
 
   //db methods
   const addUser = function(user) {
-    users.push(user)
+    setUsers([... users, user])
   }
 
   const addPost = function(post) {
@@ -48,6 +49,15 @@ function App() {
 
   }
 
+  const editComment = function(editedComment, postIdToChange) {
+    var updatedPost = postsList.find(post => post.postId == postIdToChange);
+    const updatedComments = updatedPost.comments.map(
+      comment => comment.commentId == editedComment.commentId ? editedComment : comment
+    );
+    updatedPost.comments = updatedComments
+    editPost(updatedPost)
+  }
+
   const removeComment = function(commentId, postIdToChange) {
     const updatedPost = postsList.find(post => post.postId == postIdToChange);
     if (updatedPost) {
@@ -58,7 +68,6 @@ function App() {
   }
 
   const editPost = function(editedPost) {
-    console.log(editedPost)
     const updatedPosts = postsList.map(
       post => post.postId == editedPost.postId ? editedPost : post
     );
@@ -74,14 +83,12 @@ function App() {
   }
 
   const loginUser = function(loginInfo) {
-    var result = false;
+    var result = null;
     users.forEach(user => {
-      if ((user['username'] == loginInfo['username']) && (user['password'] == loginInfo['password'])) {
-        username = loginInfo['username']
-        result = true;
+      if ((user.userName == loginInfo.userName) && (user.userPass== loginInfo.userPass)) {
+        result = user;
       }
     });
-    console.log(username)
     return result;
   }
 
@@ -92,7 +99,7 @@ function App() {
       <Routes>
         <Route path='/login' element={<Login loginFunc={loginUser}/>}></Route>
         <Route path='/register' element={<Register addUser={addUser} doesUserExist={doesUserExist} getUsersNum={getUsersNum} />} />
-        <Route path='/feed' element={<Feed posts={postsList} addPost={addPost} removePost={removePost} editPost={editPost} removeComment={removeComment} addComment={addComment}/>}></Route>
+        <Route path='/feed' element={<Feed posts={postsList} addPost={addPost} removePost={removePost} editPost={editPost} removeComment={removeComment} addComment={addComment} editComment={editComment}/>}></Route>
       </Routes>
       </BrowserRouter>
     </div>

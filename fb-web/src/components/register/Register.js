@@ -81,7 +81,8 @@ const Register = ({ doesUserExist, getUsersNum, addUser }) => {
         setShowPopup(true);
         setErrors({ userNameError: 'Username is already taken' });
       } else {
-        const newUser = { ...formData, usedId: getUsersNum() + 1 };
+        const newUser = { ...formData, userId: getUsersNum() + 1 };
+        console.log(newUser)
         addUser(newUser); 
 
         navigate('/login');

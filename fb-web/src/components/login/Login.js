@@ -1,7 +1,7 @@
 
 import React from 'react';
 import './Login.css';
-import { Link , useNavigate } from 'react-router-dom';
+import { Link , redirect, useNavigate } from 'react-router-dom';
 import { useRef } from 'react';
 
 
@@ -9,16 +9,16 @@ const Login = ({loginFunc}) => {
   
   const usernameBox = useRef(null)
   const passwordBox = useRef(null)
-  const wrongInfo = useRef(null); // will probably want to delete when i figure out a better way to get element by id
+  const wrongInfo = useRef(null);
 
   const navigate = useNavigate()
 
   const attemptLogin = function() {
-    var loginInfo = {'username': usernameBox.current.value, "password": passwordBox.current.value}
-    var connectionStatus = loginFunc(loginInfo);
-    if(connectionStatus) {
+    var loginInfo = {'userName': usernameBox.current.value, "userPass": passwordBox.current.value}
+    var connectedUser = loginFunc(loginInfo);
+    if(connectedUser != null) {
       //authentication was successful
-      navigate("/feed", {state: {username: loginInfo['username']}})
+      navigate("/feed", {state: {user: connectedUser}})
     }
     else{
       if(wrongInfo.current){
@@ -41,7 +41,7 @@ const Login = ({loginFunc}) => {
           <br />
         </form>
         <button id="login_button" onClick={attemptLogin}>Login</button>
-        <button type='button' id='go_register_button'>Register</button>
+        <button type='button' id='go_register_button' onClick={() => navigate("/register")}>Register</button>
       </div>
     </div>
   );

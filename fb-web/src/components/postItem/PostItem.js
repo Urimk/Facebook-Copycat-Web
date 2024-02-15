@@ -1,14 +1,16 @@
-import React from "react";
+import React, { useState } from "react";
 import './PostItem.css'
 import { ReactComponent as LikeBtn } from '../../postactions/like-svgrepo-com.svg'
 import { ReactComponent as ShareBtn } from '../../postactions/share-svgrepo-com.svg'
 import { ReactComponent as RemoveBtn } from '../../postactions/trash-xmark-alt-svgrepo-com.svg'
 import { ReactComponent as EditBtn } from '../../postactions/edit-svgrepo-com.svg'
+import { ReactComponent as EnterBtn } from '../../postactions/send-alt-1-svgrepo-com.svg'
 import CommentItem from '../commentItem/CommentItem'
 import SubmitComment from '../submitComment/SubmitComment'
 
-const loadComments = (comment, postId, removeComment, index) => {
-    return <CommentItem comment={comment} postId={postId} removeComment={removeComment} key={index} />
+
+const loadComments = (comment, postId, removeComment, editComment, index) => {
+    return <CommentItem comment={comment} postId={postId} removeComment={removeComment} editComment={editComment} key={index} />
 }
 
 const incLikes = (post, editPost) => {
@@ -21,13 +23,30 @@ const incShares = (post, editPost) => {
     editPost(post)
 }
 
-const PostItem = ({ post, removePost, editPost, removeComment, addComment }) => {
+
+
+const PostItem = ({ post, removePost, editPost, removeComment, addComment, connectedUser, editComment}) => {
+    const [isEditing, setIsEditing] = useState(false)
+    const [content, setContent] = useState(post.content)
+    const handleTextAreaChange = (e) => {
+        setContent(e.target.value)
+    }
+
+    const saveEditedPost = () => {
+        post.content = content;
+        post.edited = true;
+        editPost(post)
+        setIsEditing(false)
+    }
+
     const postId = post.postId;
     return (
         <div className="post">
             <div>
-                <div className="date">{post.time.year}</div>
-                <EditBtn className="postAction editBtn button" />
+                <div className="date">
+                    {post.time.day + "/" + "" + post.time.month + "/" + post.time.year}
+                </div>
+                <EditBtn className="postAction editBtn button" onClick={() => { setIsEditing(true) }} />
                 <RemoveBtn className="postAction removeBtn button"
                     onClick={() => removePost(post.postId)} />
                 <div>{post.authorName}</div>
@@ -35,7 +54,10 @@ const PostItem = ({ post, removePost, editPost, removeComment, addComment }) => 
             </div>
             <div className="postContent">
                 <image src={post.img}></image>
-                <div className="postString">{post.content}</div>
+                {isEditing ? (<div><textarea className="editTextArea" value={content} onChange={handleTextAreaChange}></textarea>
+                    <EnterBtn className="submitEditButton" onClick={saveEditedPost} />
+                </div>)
+                    : (<div className="postString">{content}</div>)}
                 <div className="likeShareContainer">
                     <LikeBtn className="likeBtn button" onClick={() => incLikes(post, editPost)} />
                     <div className="likesCount">{post.likes}</div>
@@ -47,10 +69,10 @@ const PostItem = ({ post, removePost, editPost, removeComment, addComment }) => 
             <div className="comments">
                 {
                     post.comments.map((comment, index) => {
-                        return loadComments(comment, postId, removeComment, index);
+                        return loadComments(comment, postId, removeComment,editComment, index);
                     })}
             </div>
-            <SubmitComment addComment={addComment} postId={postId} />
+            <SubmitComment addComment={addComment} postId={postId} connectedUser={connectedUser} />
 
         </div>
     );

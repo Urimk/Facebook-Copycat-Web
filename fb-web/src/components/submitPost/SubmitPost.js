@@ -3,7 +3,7 @@ import { useState } from 'react';
 import './SubmitPost.css'
 import { ReactComponent as UploadBtn } from '../../postactions/upload-svgrepo-com.svg'
 
-const SubmitPost = ({ addPost }) => {
+const SubmitPost = ({ addPost, connectedUser }) => {
   const [postContent, setPostContent] = useState('');
   const [postImage, setPostImage] = useState(null);
 
@@ -25,10 +25,13 @@ const SubmitPost = ({ addPost }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    const currentTime = new Date();
+    const time = {year: currentTime.getFullYear(), month: currentTime.getMonth() + 1, day: currentTime.getDate(),
+      hour: currentTime.getHours(), minute: currentTime.getMinutes()}
 
     var post = {
-        likes: 0, shares: 0, authorId: 33333333, time: "now", edited: false,
-        content: postContent, authorName: "someone", authorPfp: "", img: postImage,
+        likes: 0, shares: 0, authorId: connectedUser.userId, time: time, edited: false,
+        content: postContent, authorName: connectedUser.userNick, authorPfp: connectedUser.userPfp, img: postImage,
         comments: []
     }
 
