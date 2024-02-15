@@ -21,7 +21,13 @@ const Register = ({ doesUserExist, getUsersNum, addUser }) => {
 
   });
 
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState({
+    userName: 'Username is required',
+    userPass: 'Password is required',
+    confirmPassword: 'Confirm Password is required',
+    userNick: 'Display Name is required',
+  });
+  
   const [showPopup, setShowPopup] = useState(false);
 
 
