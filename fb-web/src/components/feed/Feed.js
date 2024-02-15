@@ -13,7 +13,7 @@ const Feed = ({posts, addPost, removePost, editPost, removeComment, addComment})
     const username = state ? state.username : null;
 
 const loadPosts = (post, index) => {
-    return <PostItem post={post} removePost={removePost} removeComment={removeComment} addComment={addComment} key={index}/>
+    return <PostItem post={post} removePost={removePost} editPost={editPost} removeComment={removeComment} addComment={addComment} key={index}/>
 }
 
     if (username) {

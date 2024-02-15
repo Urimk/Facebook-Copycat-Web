@@ -60,6 +60,7 @@ function App() {
   }
 
   const editPost = function(editedPost) {
+    console.log(editedPost)
     const updatedPosts = postsList.map(
       post => post.postId == editedPost.postId ? editedPost : post
     );

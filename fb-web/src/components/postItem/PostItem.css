@@ -86,6 +86,12 @@
   cursor: pointer;
 }
 
+/* Styling for the container of like and share buttons */
+.likeShareContainer {
+  display: flex;  /* Make it a flex container */
+  align-items: center;  /* Align items vertically */
+}
+
 /* Additional styles for the like button */
 .likeBtn {
   fill: gray; /* Example color for a filled heart icon */
@@ -94,6 +100,16 @@
 
 .likeBtn:hover {
   fill: #007bff; /* Change hover color */
+}
+
+/* Styling for the likes count */
+.likesCount {
+  margin-inline: 5px;
+}
+
+/* Styling for the likes count */
+.sharesCount {
+  margin-inline: 5px;
 }
 
 /* Additional styles for the share button */
