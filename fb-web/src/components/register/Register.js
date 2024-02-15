@@ -10,7 +10,7 @@ import {
 
 
 
-const Register = ({ doesUserExist, getUsersNum, addUser }) => {
+const Register = ({ doesUserExist, getUsersNum, addUser, nightMode }) => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     userName: '',
@@ -106,51 +106,55 @@ const Register = ({ doesUserExist, getUsersNum, addUser }) => {
   return (
     <div>
       <div id="background"></div>
-      <div id="main_container">
-        <h2 id="main_title">Register</h2>
+      <div id="main_container" style={{background: nightMode ? '#0060df' : ''}}>
+        <h2 id="main_title" style={{color: nightMode ? '#000' : ''}}>Register</h2>
         <form onSubmit={handleSubmit}>
           <input
             type="text"
             name="userName"
             id="username"
-            className="box"
+            className={`box ${nightMode ? 'nightMode' : ''}`}
             placeholder="Username"
             value={formData.userName}
             onChange={handleChange}
             onBlur={handleBlur}
+            style={{background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : ''}}
           />
           <br />
           <input
             type="password"
             name="userPass"
             id="password"
-            className="box"
+            className={`box ${nightMode ? 'nightMode' : ''}`}
             placeholder="Password"
             value={formData.userPass}
             onChange={handleChange}
             onBlur={handleBlur}
+            style={{background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : ''}}
           />
           <br />
           <input
             type="password"
             name="confirmPassword"
             id="confirm_pass"
-            className="box"
+            className={`box ${nightMode ? 'nightMode' : ''}`}
             placeholder="Confirm Password"
             value={formData.confirmPassword}
             onChange={handleChange}
             onBlur={handleBlur}
+            style={{background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : ''}}
           />
           <br />
           <input
             type="text"
             name="userNick"
             id="display_name"
-            className="box"
+            className={`box ${nightMode ? 'nightMode' : ''}`}
             placeholder="Display Name"
             value={formData.userNick}
             onChange={handleChange}
             onBlur={handleBlur}
+            style={{background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : ''}}
           />
           <br />
           <label id="upload_pic">

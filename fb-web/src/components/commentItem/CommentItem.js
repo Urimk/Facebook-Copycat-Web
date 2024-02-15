@@ -4,7 +4,7 @@ import { ReactComponent as RemoveBtn } from '../../postactions/trash-xmark-alt-s
 import { ReactComponent as EditBtn } from '../../postactions/edit-svgrepo-com.svg'
 import { ReactComponent as EnterBtn } from '../../postactions/send-alt-1-svgrepo-com.svg'
 
-const CommentItem = ({ comment, postId, removeComment, editComment}) => {
+const CommentItem = ({ comment, postId, removeComment, editComment, nightMode}) => {
     const [isEditing, setIsEditing] = useState(false)
     const [content, setContent] = useState(comment.content)
     const handleTextAreaChange = (e) => {
@@ -19,9 +19,9 @@ const CommentItem = ({ comment, postId, removeComment, editComment}) => {
     }
 
     return (
-        <div className="comment">
+        <div className="comment" style={{background: nightMode ? '#0875af' : ''}}>
             <div>
-                <div className="date">
+                <div className="date" style={{color: nightMode ? '#FFF' : ''}}>
                     {comment.time.day + "/" + "" + comment.time.month + "/" + comment.time.year}</div>
                 <EditBtn className="commentAction editBtn button" onClick={() => setIsEditing(true)}/>
                 <RemoveBtn className="commentAction removeBtn button"
@@ -31,11 +31,11 @@ const CommentItem = ({ comment, postId, removeComment, editComment}) => {
                     <div>{comment.authorName}</div>
                 </div>
             </div>
-            <div className="commentContent">
+            <div className="commentContent" style={{background: nightMode ? '#0875af' : ''}}>
                 {isEditing ? (<div><textarea className="editTextArea" value={content} onChange={handleTextAreaChange}></textarea>
                     <EnterBtn className="submitEditButton" onClick={saveEditedComment} />
                 </div>)
-                    : (<div className="commentString">{content}</div>)}
+                    : (<div className="commentString" style={{color: nightMode ? '#FFF' : ''}}>{content}</div>)}
             </div>
 
         </div>

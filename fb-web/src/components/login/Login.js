@@ -1,43 +1,49 @@
 
 import React from 'react';
 import './Login.css';
-import { Link , redirect, useNavigate } from 'react-router-dom';
+import { Link, redirect, useNavigate } from 'react-router-dom';
 import { useRef } from 'react';
 
 
-const Login = ({loginFunc}) => {
-  
+const Login = ({ loginFunc, nightMode }) => {
+
   const usernameBox = useRef(null)
   const passwordBox = useRef(null)
   const wrongInfo = useRef(null);
 
   const navigate = useNavigate()
 
-  const attemptLogin = function() {
-    var loginInfo = {'userName': usernameBox.current.value, "userPass": passwordBox.current.value}
+  const attemptLogin = function () {
+    var loginInfo = { 'userName': usernameBox.current.value, "userPass": passwordBox.current.value }
     var connectedUser = loginFunc(loginInfo);
-    if(connectedUser != null) {
+    if (connectedUser != null) {
       //authentication was successful
-      navigate("/feed", {state: {user: connectedUser}})
+      navigate("/feed", { state: { user: connectedUser } })
     }
-    else{
-      if(wrongInfo.current){
+    else {
+      if (wrongInfo.current) {
         wrongInfo.current.classList.remove('hidden');
       }
 
     }
   }
 
+  const isNightModeActive = {
+
+  }
+
   return (
     <div>
       <div id="background"></div>
-      <div id="main_container">
-        <h2 id="main_title">Log in to Facebook</h2>
+      <div id="main_container" style={{ background: nightMode ? '#0060df' : '' }}>
+        <h2 id="main_title" style={{ color: nightMode ? '#000' : '' }}>Log in to Facebook</h2>
         <p ref={wrongInfo} id='incorrect_login' className='hidden'>incorrect username or password!</p>
         <form>
-          <input ref={usernameBox} type="text" name="username" id="username" className="box" placeholder="Username" />
+          <input ref={usernameBox} type="text" name="username" id="username"
+          className={`box ${nightMode ? 'nightMode' : ''}`} placeholder="Username" style={{background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : ''}}/>
           <br />
-          <input ref={passwordBox} type="password" name="password" id="password" className="box" placeholder="Password"/>
+          <input ref={passwordBox} type="password" name="password" id="password"
+          className={`box ${nightMode ? 'nightMode' : ''}`} placeholder="Password" style={{background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : ''}}/>
           <br />
         </form>
         <button id="login_button" onClick={attemptLogin}>Login</button>

@@ -68,6 +68,11 @@
     padding-left: 0.15vw;
 }
 
+/* Night mode styles */
+.nightMode::placeholder {
+  color: #FFF !important;
+}
+
 #username {
     position: absolute;
     top: 32%;

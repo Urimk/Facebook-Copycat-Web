@@ -9,8 +9,8 @@ import CommentItem from '../commentItem/CommentItem'
 import SubmitComment from '../submitComment/SubmitComment'
 
 
-const loadComments = (comment, postId, removeComment, editComment, index) => {
-    return <CommentItem comment={comment} postId={postId} removeComment={removeComment} editComment={editComment} key={index} />
+const loadComments = (comment, postId, removeComment, editComment, nightMode, index) => {
+    return <CommentItem comment={comment} postId={postId} removeComment={removeComment} editComment={editComment} nightMode={nightMode} key={index} />
 }
 
 const incLikes = (post, editPost) => {
@@ -25,7 +25,7 @@ const incShares = (post, editPost) => {
 
 
 
-const PostItem = ({ post, removePost, editPost, removeComment, addComment, connectedUser, editComment}) => {
+const PostItem = ({ post, removePost, editPost, removeComment, addComment, connectedUser, editComment, nightMode}) => {
     const [isEditing, setIsEditing] = useState(false)
     const [content, setContent] = useState(post.content)
     const handleTextAreaChange = (e) => {
@@ -41,9 +41,9 @@ const PostItem = ({ post, removePost, editPost, removeComment, addComment, conne
 
     const postId = post.postId;
     return (
-        <div className="post">
+        <div className="post" style={{backgroundColor: nightMode ? '#0875af' : ''}}>
             <div>
-                <div className="date">
+                <div className="date" style={{color: nightMode ? '#FFF' : ''}}>
                     {post.time.day + "/" + "" + post.time.month + "/" + post.time.year}
                 </div>
                 <EditBtn className="postAction editBtn button" onClick={() => { setIsEditing(true) }} />
@@ -52,12 +52,12 @@ const PostItem = ({ post, removePost, editPost, removeComment, addComment, conne
                 <div>{post.authorName}</div>
                 <div>author pfp</div>
             </div>
-            <div className="postContent">
+            <div className="postContent" style={{background: nightMode ? '#0875af' : ''}}>
                 <image src={post.img}></image>
                 {isEditing ? (<div><textarea className="editTextArea" value={content} onChange={handleTextAreaChange}></textarea>
                     <EnterBtn className="submitEditButton" onClick={saveEditedPost} />
                 </div>)
-                    : (<div className="postString">{content}</div>)}
+                    : (<div className="postString" style={{color: nightMode ? '#FFF' : ''}}>{content}</div>)}
                 <div className="likeShareContainer">
                     <LikeBtn className="likeBtn button" onClick={() => incLikes(post, editPost)} />
                     <div className="likesCount">{post.likes}</div>
@@ -69,10 +69,10 @@ const PostItem = ({ post, removePost, editPost, removeComment, addComment, conne
             <div className="comments">
                 {
                     post.comments.map((comment, index) => {
-                        return loadComments(comment, postId, removeComment,editComment, index);
+                        return loadComments(comment, postId, removeComment,editComment,nightMode, index);
                     })}
             </div>
-            <SubmitComment addComment={addComment} postId={postId} connectedUser={connectedUser} />
+            <SubmitComment addComment={addComment} postId={postId} connectedUser={connectedUser} nightMode={nightMode}/>
 
         </div>
     );

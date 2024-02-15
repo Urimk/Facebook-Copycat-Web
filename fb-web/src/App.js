@@ -12,6 +12,7 @@ function App() {
   const [postsList, setPostList] = useState(posts)
   const [postId, setPostId] = useState(20)
   const [users, setUsers] = useState([])
+  const [nightMode, changeNightMode] = useState(false)
 
   console.log(postsList)
 
@@ -97,9 +98,9 @@ function App() {
     <div className="App">
       <BrowserRouter>
       <Routes>
-        <Route path='/login' element={<Login loginFunc={loginUser}/>}></Route>
-        <Route path='/register' element={<Register addUser={addUser} doesUserExist={doesUserExist} getUsersNum={getUsersNum} />} />
-        <Route path='/feed' element={<Feed posts={postsList} addPost={addPost} removePost={removePost} editPost={editPost} removeComment={removeComment} addComment={addComment} editComment={editComment}/>}></Route>
+        <Route path='/login' element={<Login loginFunc={loginUser} nightMode={nightMode}/>}></Route>
+        <Route path='/register' element={<Register addUser={addUser} doesUserExist={doesUserExist} getUsersNum={getUsersNum} nightMode={nightMode}/>}/>
+        <Route path='/feed' element={<Feed posts={postsList} addPost={addPost} removePost={removePost} editPost={editPost} removeComment={removeComment} addComment={addComment} editComment={editComment} nightMode={nightMode} changeNightMode={changeNightMode}/>}></Route>
       </Routes>
       </BrowserRouter>
     </div>

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import './SubmitPost.css'
 import { ReactComponent as UploadBtn } from '../../postactions/upload-svgrepo-com.svg'
 
-const SubmitPost = ({ addPost, connectedUser }) => {
+const SubmitPost = ({ addPost, connectedUser, nightMode }) => {
   const [postContent, setPostContent] = useState('');
   const [postImage, setPostImage] = useState(null);
 
@@ -50,6 +50,7 @@ const SubmitPost = ({ addPost, connectedUser }) => {
           placeholder="What's on your mind?"
           value={postContent}
           onChange={handleContentChange}
+          style={{background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : ''}}
         ></textarea>
 
         <label className="submitLabel">
