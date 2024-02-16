@@ -1,0 +1,224 @@
+@import url('../../App.css');
+
+* {
+    overflow: hidden;
+    font-size: 1vw;
+}
+
+#background {
+    background-image: url('../../../public/backgrounds/background1.svg');
+    background-size: 60%;
+    background-repeat: no-repeat;
+    background-position: center center;
+    height: 100vh;
+    position: absolute;
+    width: 325%;
+    height: 300%;
+    right: -93%;
+    top: -80%;
+    z-index: -1;
+  }
+
+#main_container {
+    position: absolute;
+    left: 35%;
+    top: -5%;
+    width: 30%;
+    height: 110%;
+
+    background: #FFFFFF 0% 0% no-repeat padding-box;
+    box-shadow: 2px 3px 15px #0084FF73;
+    border-radius: 30px;
+    opacity: 1;
+}
+
+#main_title {
+    position: absolute;
+    top: 20%;
+    left: 8%;
+
+    text-align: left;
+    font: normal normal bold 2vw Poppins;
+    letter-spacing: 0.2vw;
+    color: #707070;
+    text-transform: uppercase;
+    opacity: 1;
+}
+
+.box {
+
+    padding: 2%;
+    width: 80%;
+    height: 3%;
+
+    border: none;
+    font-family:  Poppins;
+    font-size: 1vw;
+    padding-left: 1vw;
+    background: #EEEEEE 0% 0% no-repeat padding-box;
+    border-radius: 1vw;
+    opacity: 1;
+}
+
+.box::placeholder {
+    font-size: 1vw;
+    font-family:  Poppins;
+    font-weight: 100;
+    color: #888;
+    padding-left: 0.15vw;
+}
+
+/* Night mode styles */
+.nightMode::placeholder {
+  color: #FFF !important;
+}
+
+#username {
+    position: absolute;
+    top: 32%;
+    left: 7%;
+}
+
+#password {
+    position: absolute;
+    top: 39%;
+    left: 7%;
+}
+
+#confirm_pass {
+    position: absolute;
+    top: 46%;
+    left: 7%;
+}
+
+#display_name {
+    position: absolute;
+    top: 53%;
+    left: 7%;
+}
+
+#upload_pic {
+    position: absolute;
+    top: 60%;
+    left: 10%;
+
+    padding: 2%;
+    width: 80%;
+    font-size: 1vw;
+    font-family:  Poppins;
+}
+
+#upload_button {
+    display: none;
+}
+
+#inner_button {
+    position: absolute;
+    left: 35%;
+    width: 30%;
+    height: 10%;
+    width: 22%;
+
+    background-color: #0084FF;
+    color: #fff;
+    padding: 1vw;
+    padding-bottom: 0.5vw;
+    line-height: 0.1vw;
+    border-radius: 1vw;
+    cursor: pointer;
+    font-size: 1vw;
+    transition: background-color 0.3s;
+}
+
+#inner_button:hover {
+    background-color: #0066cc;
+}
+
+#pfp_preview {
+    position: absolute;
+    border-radius: 50%;
+    object-fit: cover; 
+    top: 60%;
+    left: 70%;
+    width: 4vw;
+    height: 4vw;
+}
+
+#register_button {
+    position: absolute;
+    top: 70%;
+    left: 40%;
+    width: 30%;
+    width: 22%;
+
+
+    background: transparent linear-gradient(100deg, #0495FF 0%, #A333FA 100%) 0% 0% no-repeat padding-box;
+    box-shadow: 0px 3px 10px #00000029;
+    color: #fff;
+    font-size: 1vw;
+    border: none;
+    font-family:  Poppins;
+    padding: 0.5vw;
+    border-radius: 1vw;
+    opacity: 1;
+    cursor: pointer;
+    transition: background-color 0.3s;
+
+}
+
+.error {
+    position: relative;
+    color: #FF0000;
+    font-family:  Poppins;
+    font-size: 0.8vw; /* Adjust font size as needed */
+    top: 77%; /* Adjust the top position as needed */
+    left: 7%; /* Adjust the left position as needed */
+}
+
+/* Add these styles to your existing CSS file or style tag */
+
+.popup {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Semi-transparent black overlay */
+    z-index: 1000; /* Higher z-index to bring it in front of the page content */
+  }
+  
+  .popup-content {
+    background: #fff;
+    padding: 3vw;
+    border-radius: 2vw;
+    box-shadow: 0 0 2vw rgba(0, 0, 0, 0.1);
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+  }
+    
+  .error-text {
+    color: red;
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  .close {
+    background-color: #0084FF;
+    color: #fff;
+    padding: 1vw;
+    line-height: 0.1vw;
+    border-radius: 1vw;
+    border-style: none;
+    cursor: pointer;
+    font-size: 1vw;
+    transition: background-color 0.3s;
+  }
+
+  .close:hover {
+    background-color: #0066cc;
+  }
+  
+
+

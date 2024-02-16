@@ -1,0 +1,59 @@
+/* SubmitPost.css */
+
+/* Styling for the form inside SubmitPost */
+.submitForm {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Styling for the textarea */
+.submitTextarea {
+  flex: 1;
+  font-size: x-large;
+  margin-right: 10px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+/* Hide the default file input button */
+.submitLabel input[type="file"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Styling for the UploadBtn */
+.uploadBtn {
+  width: 30px;
+  height: 30px;
+  margin-right: 9px;
+  cursor: pointer;
+  fill: gray; /* Initial color */
+  transition: fill 0.2s ease-in-out; /* Add transition effect */
+}
+
+.uploadBtn:hover {
+  fill: #007bff; /* Change color on hover to Facebook blue */
+}
+
+/* Styling for the submit button */
+.submitButton {
+  padding: 10px;
+  background-color: #1877f2;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.submitButton:hover {
+  background-color: #0e5a96;
+}
+
+.submitImage {
+  width: 100px;
+  height: 100px;
+}

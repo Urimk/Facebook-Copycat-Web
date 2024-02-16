@@ -1,0 +1,177 @@
+/* PostItem.css */
+
+/* Container for the entire post item */
+.post {
+  border: 1px solid #ddd;
+  padding: 15px;
+  margin-bottom: 20px;
+  position: relative;
+  background-color: #fff; /* Add background color */
+  border-radius: 5px; /* Add rounded corners */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Add subtle shadow */
+}
+
+/* Section containing date, actions, author info */
+.postHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+/* Date styling */
+.date {
+  font-size: 14px;
+  color: #888;
+  margin-right: 10px;
+}
+
+/* Styling for post actions (edit, remove) */
+.postAction {
+  cursor: pointer;
+  font-size: 14px;
+  color: #007bff;
+  margin-right: 10px;
+  transition: color 0.2s ease-in-out; /* Add hover effect */
+}
+
+.postAction:hover {
+  color: #333;
+}
+
+/* Styling for author information */
+.authorInfo {
+  font-weight: bold;
+}
+
+/* Styling for post content section */
+.postContent {
+  margin-bottom: 20px;
+  margin-top: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px; /* Rounded corners to border */
+  padding: 10px;
+  background-color: #f8f9fa;
+}
+
+/* Margin for name, date, and content string */
+.date,
+.authorInfo {
+  margin-bottom: 10px;
+  margin-left: 10px;
+}
+
+/* Styling for the image in post content */
+.postContent img {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+/* Styling for the text content in post */
+.postString {
+  margin-left: 10px ;
+  margin-bottom: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+}
+
+/* Styling for like and share buttons */
+.button {
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+/* Styling for the container of like and share buttons */
+.likeShareContainer {
+  display: flex;
+  align-items: center;  /* Align items vertically */
+}
+
+/* Additional styles for the like button */
+.likeBtn {
+  fill: gray;
+  transition: fill 0.2s ease-in-out; /* Add hover effect */
+}
+
+.likeBtn:hover {
+  fill: #007bff; /* Change hover color */
+}
+
+
+.likesCount {
+  margin-inline: 5px;
+}
+
+
+.sharesCount {
+  margin-inline: 5px;
+}
+
+/* Additional styles for the share button */
+.shareBtn {
+  fill: gray;
+  transition: fill 0.2s ease-in-out; /* Add hover effect */
+}
+
+.shareBtn:hover {
+  fill: #4CAF50;
+}
+
+.removeBtn {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+}
+
+.editBtn {
+  position: absolute;
+  top: 5px;
+  right: 50px;
+}
+
+/* Styling for the submit button */
+.submitEditButton {
+    width: 20px;
+    height: 20px;
+  padding: 8px;
+  background-color: #1877f2; /* Facebook blue color */
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: 8px; /* Add some space between textarea and button */
+  margin-right: 8px;
+}
+
+.submitEditButton:hover {
+  background-color: #0e5a96; /* Darker shade on hover */
+}
+
+.editTextArea {
+  width: 91%;
+}
+
+.posterPfp {
+  width: 40px;
+  height: 40px;
+}
+
+.postImage {
+  width: 50%;
+  height: 50%;
+}
+
+/* Additional styles for the share button */
+.copyBtn{
+  transition: fill 0.2s ease-in-out; /* Add hover effect */
+  margin-right: 5px;
+}
+
+.copyBtn:hover {
+  fill: #4CAF50; /* Change hover color */
+}
+
+

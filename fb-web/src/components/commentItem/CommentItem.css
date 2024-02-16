@@ -1,0 +1,82 @@
+.comment {
+  border: 1px solid #ddd;
+  padding: 10px;
+  margin-bottom: 15px;
+  position: relative;
+  background-color: #fff;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.comment div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.date {
+  font-size: 12px;
+  color: #888;
+  margin-right: 8px;
+}
+
+.commentAction {
+  cursor: pointer;
+  font-size: 12px;
+  color: #007bff;
+  margin-right: 8px;
+  transition: color 0.2s ease-in-out;
+}
+
+.commentAction:hover {
+  color: #333;
+}
+
+.commentAuthorInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: bold;
+  margin-right: auto; /* Adjusted margin-right to auto to move to the left */
+  margin-left: 8px;
+}
+
+.commentContent {
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 8px;
+  background-color: #f8f9fa;
+}
+
+.commentString {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.button {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.likeBtn,
+.shareBtn {
+  fill: gray;
+  transition: fill 0.2s ease-in-out;
+}
+
+.likeBtn:hover,
+.shareBtn:hover {
+  fill: #007bff;
+}
+
+.commenterPfp {
+  width: 30px;
+  height: 30px;
+}
+
+.commentHeader {
+  flex-direction: column;
+}
