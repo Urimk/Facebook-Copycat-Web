@@ -6,16 +6,16 @@
   flex-direction: column;
   align-items: center;
   padding: 20px;
-  background-color: #eff2f5; /* Blueish gray background color for the entire page */
+  background-color: #eff2f5;
   height: 100vh; /* Set full viewport height */
 }
 
 /* Styling for the Facebook logo */
 .logo {
-  font-size: 72px; /* Adjust the font size as needed */
+  font-size: 72px;
   font-weight: bold;
   color: #1877f2; /* Facebook blue color */
-  margin-bottom: 10px; /* Add spacing between logo and profile picture */
+  margin-bottom: 10px;
 }
 
 
@@ -31,34 +31,34 @@
 /* Styling for the logout and night mode buttons */
 .logoutBtn,
 .nightModeBtn {
-  width: 30px; /* Adjust the width as needed */
-  height: 30px; /* Adjust the height as needed */
+  width: 30px;
+  height: 30px;
   cursor: pointer;
   margin-right: 10px;
 }
 
 /* Additional styles for the logout button */
 .logoutBtn {
-  fill: #007bff; /* Example color for a filled logout icon */
+  fill: #007bff;
 }
 
 /* Additional styles for the night mode button */
 .nightModeBtn {
-  fill: #000; /* Example color for a filled moon icon */
+  fill: #000;
 }
 
 /* Add this to your Feed.css */
 .userHeader {
   display: flex;
   align-items: center;
-  margin-bottom: 10px; /* Adjust as needed */
+  margin-bottom: 10px;
   width: 42%;
 }
 
 .pfp-image {
   max-width: 50px;
   border-radius: 50%;
-  margin-right: 10px; /* Adjust as needed */
+  margin-right: 10px;
 }
 
 /* Styling for the submit post form*/
@@ -67,7 +67,7 @@
   flex-direction: column;
   align-items: center;
   max-width: 800px; /* Set a maximum width for the posts */
-  width: 100%; /* Make the posts take the full width */
+  width: 100%;
 }
 
 /* Styling for the container of posts */
@@ -75,9 +75,9 @@
   flex-direction: column;
   align-items: center;
   max-width: 800px; /* Set a maximum width for the posts */
-  width: 100%; /* Make the posts take the full width */
+  width: 100%;
   overflow-y: auto; /* Enable vertical scrolling */
-  max-height: calc(100vh - 200px); /* Adjust the max-height based on your design */
+  max-height: calc(100vh - 200px); /* Adjust the max-height */
   padding-right: 10px;
 }
 

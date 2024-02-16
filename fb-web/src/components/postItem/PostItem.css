@@ -2,7 +2,7 @@
 
 /* Container for the entire post item */
 .post {
-  border: 1px solid #ddd; /* Example border style */
+  border: 1px solid #ddd;
   padding: 15px;
   margin-bottom: 20px;
   position: relative;
@@ -23,20 +23,20 @@
 .date {
   font-size: 14px;
   color: #888;
-  margin-right: 10px; /* Adjust as needed */
+  margin-right: 10px;
 }
 
 /* Styling for post actions (edit, remove) */
 .postAction {
   cursor: pointer;
   font-size: 14px;
-  color: #007bff; /* Example color for a link */
+  color: #007bff;
   margin-right: 10px;
   transition: color 0.2s ease-in-out; /* Add hover effect */
 }
 
 .postAction:hover {
-  color: #333; /* Change hover color */
+  color: #333;
 }
 
 /* Styling for author information */
@@ -45,24 +45,24 @@
   align-items: center;
   font-weight: bold;
   margin-right: 10px;
-  margin-left: 10px; /* Add left margin */
+  margin-left: 10px;
 }
 
 /* Styling for post content section */
 .postContent {
-  margin-bottom: 20px; /* Adjust the margin-bottom as needed */
+  margin-bottom: 20px;
   margin-top: 10px;
-  border: 1px solid #ddd; /* Added border style */
-  border-radius: 5px; /* Add rounded corners to border */
-  padding: 10px; /* Add padding inside the border */
-  background-color: #f8f9fa; /* Add a shade of gray background */
+  border: 1px solid #ddd;
+  border-radius: 5px; /* Rounded corners to border */
+  padding: 10px;
+  background-color: #f8f9fa;
 }
 
 /* Margin for name, date, and content string */
 .date,
 .authorInfo {
-  margin-bottom: 10px; /* Adjust the bottom margin as needed */
-  margin-left: 10px; /* Add left margin */
+  margin-bottom: 10px;
+  margin-left: 10px;
 }
 
 /* Styling for the image in post content */
@@ -90,13 +90,13 @@
 
 /* Styling for the container of like and share buttons */
 .likeShareContainer {
-  display: flex;  /* Make it a flex container */
+  display: flex;
   align-items: center;  /* Align items vertically */
 }
 
 /* Additional styles for the like button */
 .likeBtn {
-  fill: gray; /* Example color for a filled heart icon */
+  fill: gray;
   transition: fill 0.2s ease-in-out; /* Add hover effect */
 }
 
@@ -104,34 +104,32 @@
   fill: #007bff; /* Change hover color */
 }
 
-/* Styling for the likes count */
+
 .likesCount {
   margin-inline: 5px;
 }
 
-/* Styling for the likes count */
+
 .sharesCount {
   margin-inline: 5px;
 }
 
 /* Additional styles for the share button */
 .shareBtn {
-  fill: gray; /* Example color for a filled share icon */
+  fill: gray;
   transition: fill 0.2s ease-in-out; /* Add hover effect */
 }
 
 .shareBtn:hover {
-  fill: #4CAF50; /* Change hover color */
+  fill: #4CAF50;
 }
 
-/* Remove button position - adjusted based on feedback */
 .removeBtn {
   position: absolute;
   top: 5px;
   right: 10px;
 }
 
-/* Edit button position - adjusted based on feedback */
 .editBtn {
   position: absolute;
   top: 5px;
