@@ -3,7 +3,6 @@
 /* Styling for the form inside SubmitPost */
 .submitForm {
   display: flex;
-  flex-direction: row;
   align-items: center;
   width: 100%;
 }
@@ -16,18 +15,6 @@
   padding: 10px;
   border: 1px solid #ddd;
   border-radius: 5px;
-}
-
-/* Styling for the label and file input container */
-.submitButtonsContainer {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-/* Styling for the label and file input */
-.submitLabel {
-  margin-bottom: 10px;
 }
 
 /* Hide the default file input button */

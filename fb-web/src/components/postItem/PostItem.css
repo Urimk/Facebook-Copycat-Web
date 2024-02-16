@@ -41,11 +41,7 @@
 
 /* Styling for author information */
 .authorInfo {
-  display: flex;
-  align-items: center;
   font-weight: bold;
-  margin-right: 10px;
-  margin-left: 10px;
 }
 
 /* Styling for post content section */

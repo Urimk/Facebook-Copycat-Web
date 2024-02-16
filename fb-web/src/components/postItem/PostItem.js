@@ -68,7 +68,7 @@ const PostItem = ({ post, removePost, editPost, removeComment, addComment, conne
                 <RemoveBtn className="postAction removeBtn button"
                     onClick={() => removePost(post.postId)} />
                 <img className="posterPfp" src={post.authorPfp != "" ? post.authorPfp : defaultPfp} />
-                <div>{post.authorName}</div>
+                <div className="authorInfo">{post.authorName}</div>
             </div>
             <div className="postContent" style={{ background: nightMode ? '#0875af' : '' }}>
                 {post.img != "" ? (<img className="postImage" src={post.img} />) : null}
