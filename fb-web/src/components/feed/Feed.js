@@ -25,7 +25,6 @@ const Feed = () => {
     }
 
     if (connectedUser != null) {
-        console.log(connectedUser)
         return (<div className="feed" style={{background: nightMode ? '#0060df' : ''}}>
             <div className="logo" style={{color: nightMode ? '#000' : ''}}>Facebook</div>
             <div className="userHeader">
