@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './register.css';
 import {
@@ -7,10 +7,12 @@ import {
   validateConfirmPassword,
   validateDisplayName,
 } from './validations.js';
+import { DBContext } from '../DBMethods/DBMethods.js';
 
 
 
-const Register = ({ doesUserExist, getUsersNum, addUser, nightMode }) => {
+const Register = () => {
+  const {doesUserExist, getUsersNum, addUser, nightMode} = useContext(DBContext);
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     userName: '',
@@ -52,7 +54,7 @@ const Register = ({ doesUserExist, getUsersNum, addUser, nightMode }) => {
         error = validateUsername(value) ? '' : 'Username must contain only letters and numbers and shorter than 16 characters';
         break;
       case 'userPass':
-        error = validatePassword(value) ? '' : 'Password must have an uppercase letter and a number';
+        error = validatePassword(value) ? '' : 'Password must have an uppercase letter and a number and be 8 digits or longer';
         break;
       case 'confirmPassword':
         error = validateConfirmPassword(formData.userPass, value) ? '' : 'Passwords do not match';
@@ -79,7 +81,6 @@ const Register = ({ doesUserExist, getUsersNum, addUser, nightMode }) => {
         setErrors({ userNameError: 'Username is already taken' });
       } else {
         const newUser = { ...formData, userId: getUsersNum() + 1 , userPfp: pfpImageUrl};
-        console.log(newUser)
         addUser(newUser);
 
         navigate('/login');

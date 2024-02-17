@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import './PostItem.css'
 import { ReactComponent as LikeBtn } from '../../postactions/like-svgrepo-com.svg'
 import { ReactComponent as ShareBtn } from '../../postactions/share-svgrepo-com.svg'
@@ -10,10 +10,11 @@ import { ReactComponent as CloseBtn } from '../../postactions/close-ellipse-svgr
 import defaultPfp from '../../postactions/profile-picture-svgrepo-com.svg'
 import CommentItem from '../commentItem/CommentItem'
 import SubmitComment from '../submitComment/SubmitComment'
+import { DBContext } from "../DBMethods/DBMethods";
 
 
-const loadComments = (comment, postId, removeComment, editComment, nightMode, index) => {
-    return <CommentItem comment={comment} postId={postId} removeComment={removeComment} editComment={editComment} nightMode={nightMode} key={index} />
+const loadComments = (comment, postId, index) => {
+    return <CommentItem comment={comment} postId={postId} key={comment.commentId} />
 }
 
 const incLikes = (post, editPost) => {
@@ -26,9 +27,8 @@ const incShares = (post, editPost) => {
     editPost(post)
 }
 
-
-
-const PostItem = ({ post, removePost, editPost, removeComment, addComment, connectedUser, editComment, nightMode }) => {
+const PostItem = ({post, connectedUser}) => {
+    const {removePost, editPost, removeComment, editComment, nightMode} = useContext(DBContext);
     const [isEditing, setIsEditing] = useState(false)
     const [content, setContent] = useState(post.content)
     const [isOverlayVisible, setOverlayVisible] = useState(false);
@@ -96,7 +96,7 @@ const PostItem = ({ post, removePost, editPost, removeComment, addComment, conne
                         return loadComments(comment, postId, removeComment, editComment, nightMode, index);
                     })}
             </div>
-            <SubmitComment addComment={addComment} postId={postId} connectedUser={connectedUser} nightMode={nightMode} />
+            <SubmitComment postId={postId} connectedUser={connectedUser} />
 
         </div>
     );

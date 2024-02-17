@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Navigate, useLocation, useNavigate} from "react-router-dom";
 import PostItem from "../postItem/PostItem";
 import { ReactComponent as LogoutBtn } from '../../postactions/logout-2-svgrepo-com.svg'
@@ -6,15 +6,18 @@ import { ReactComponent as NightModeBtn } from '../../postactions/night-svgrepo-
 import './Feed.css'
 import SubmitPost from "../submitPost/SubmitPost";
 import defaultPfp from '../../postactions/profile-picture-svgrepo-com.svg'
+import { DBContext } from "../DBMethods/DBMethods";
 
 
-const Feed = ({ posts, addPost, removePost, editPost, removeComment, addComment, editComment, nightMode, changeNightMode}) => {
+const Feed = () => {
+    const {nightMode, changeNightMode} = useContext(DBContext);
+    const posts = useContext(DBContext).postsList;
     const { state } = useLocation();
     const connectedUser = state ? state.user: null;
     const navigate = useNavigate();
 
     const loadPosts = (post, index) => {
-        return <PostItem post={post} removePost={removePost} editPost={editPost} removeComment={removeComment} addComment={addComment} connectedUser={connectedUser} editComment={editComment} nightMode={nightMode} key={index} />
+        return <PostItem post={post} connectedUser={connectedUser} key={index} />
     }
 
     const toggleNightMode = () => {
@@ -27,7 +30,7 @@ const Feed = ({ posts, addPost, removePost, editPost, removeComment, addComment,
             <div className="logo" style={{color: nightMode ? '#000' : ''}}>Facebook</div>
             <div className="userHeader">
                 <img className="pfp-image" src={connectedUser.userPfp != '' ? connectedUser.userPfp: defaultPfp} />
-                <SubmitPost className="submitPost" addPost={addPost} connectedUser={connectedUser} nightMode={nightMode}/>
+                <SubmitPost className="submitPost" connectedUser={connectedUser}/>
             </div>
             <div className="topRightButtons">
                 <LogoutBtn className="logoutBtn" onClick={() => navigate("/login")}/>

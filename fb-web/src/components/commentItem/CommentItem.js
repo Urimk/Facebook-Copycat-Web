@@ -1,11 +1,13 @@
-import React, { useState } from "react";
+import React, { useState, useContext} from "react";
 import './CommentItem.css'
 import { ReactComponent as RemoveBtn } from '../../postactions/trash-xmark-alt-svgrepo-com.svg'
 import { ReactComponent as EditBtn } from '../../postactions/edit-svgrepo-com.svg'
 import { ReactComponent as EnterBtn } from '../../postactions/send-alt-1-svgrepo-com.svg'
 import defaultPfp from '../../postactions/profile-picture-svgrepo-com.svg'
+import { DBContext } from "../DBMethods/DBMethods";
 
-const CommentItem = ({ comment, postId, removeComment, editComment, nightMode}) => {
+const CommentItem = ({comment, postId}) => {
+    const {removeComment, editComment, nightMode} = useContext(DBContext);
     const [isEditing, setIsEditing] = useState(false)
     const [content, setContent] = useState(comment.content)
     const handleTextAreaChange = (e) => {

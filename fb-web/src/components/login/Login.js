@@ -1,11 +1,14 @@
 
-import React from 'react';
+import React, { useContext } from 'react';
 import './Login.css';
 import { Link, redirect, useNavigate } from 'react-router-dom';
 import { useRef } from 'react';
+import { DBContext }from '../DBMethods/DBMethods';
 
 
-const Login = ({ loginFunc, nightMode }) => {
+const Login = () => {
+  const {nightMode} = useContext(DBContext);
+  const loginFunc = useContext(DBContext).loginUser;
 
   const usernameBox = useRef(null)
   const passwordBox = useRef(null)
@@ -28,9 +31,6 @@ const Login = ({ loginFunc, nightMode }) => {
     }
   }
 
-  const isNightModeActive = {
-
-  }
 
   return (
     <div>
