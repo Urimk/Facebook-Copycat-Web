@@ -6,7 +6,7 @@ import { ReactComponent as NightModeBtn } from '../../postactions/night-svgrepo-
 import './Feed.css'
 import SubmitPost from "../submitPost/SubmitPost";
 import defaultPfp from '../../postactions/profile-picture-svgrepo-com.svg'
-import { DBContext } from "../../DBMethods";
+import { DBContext } from "../DBMethods/DBMethods";
 
 
 const Feed = () => {

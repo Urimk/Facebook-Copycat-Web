@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import { useState } from 'react';
 import { ReactComponent as EnterBtn } from '../../postactions/send-alt-1-svgrepo-com.svg'
 import './SubmitComment.css'
-import {DBContext} from "../../DBMethods";
+import {DBContext} from "../DBMethods/DBMethods";
 
 const SubmitComment = ({ connectedUser, postId}) => {
   const {addComment, nightMode} = useContext(DBContext);

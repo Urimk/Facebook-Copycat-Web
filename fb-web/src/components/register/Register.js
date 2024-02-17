@@ -7,7 +7,7 @@ import {
   validateConfirmPassword,
   validateDisplayName,
 } from './validations.js';
-import { DBContext } from '../../DBMethods.js';
+import { DBContext } from '../DBMethods/DBMethods.js';
 
 
 
@@ -54,7 +54,7 @@ const Register = () => {
         error = validateUsername(value) ? '' : 'Username must contain only letters and numbers and shorter than 16 characters';
         break;
       case 'userPass':
-        error = validatePassword(value) ? '' : 'Password must have an uppercase letter and a number';
+        error = validatePassword(value) ? '' : 'Password must have an uppercase letter and a number and be 8 digits or longer';
         break;
       case 'confirmPassword':
         error = validateConfirmPassword(formData.userPass, value) ? '' : 'Passwords do not match';

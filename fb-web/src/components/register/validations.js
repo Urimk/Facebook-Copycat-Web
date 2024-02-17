@@ -3,7 +3,7 @@ export const validateUsername = (username) => {
   };
   
   export const validatePassword = (password) => {
-    return /(?=.*[A-Z])(?=.*\d)/.test(password);
+    return /(?=.*[A-Z])(?=.*\d)/.test(password) && password.length >= 8;
   };
   
   export const validateConfirmPassword = (password, confirmPassword) => {

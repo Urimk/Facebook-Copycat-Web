@@ -3,7 +3,7 @@ import React, { useContext } from 'react';
 import './Login.css';
 import { Link, redirect, useNavigate } from 'react-router-dom';
 import { useRef } from 'react';
-import { DBContext }from '../../DBMethods';
+import { DBContext }from '../DBMethods/DBMethods';
 
 
 const Login = () => {

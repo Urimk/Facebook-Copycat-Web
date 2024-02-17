@@ -3,7 +3,7 @@ import Login from './components/login/Login'
 import Register from './components/register/Register';
 import Feed from './components/feed/Feed'
 import {BrowserRouter, Routes, Route, Navigate} from 'react-router-dom';
-import DBMethods from './DBMethods';
+import DBMethods from './components/DBMethods/DBMethods';
 
 function App() {
   return (

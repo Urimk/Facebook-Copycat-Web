@@ -4,7 +4,7 @@ import { ReactComponent as RemoveBtn } from '../../postactions/trash-xmark-alt-s
 import { ReactComponent as EditBtn } from '../../postactions/edit-svgrepo-com.svg'
 import { ReactComponent as EnterBtn } from '../../postactions/send-alt-1-svgrepo-com.svg'
 import defaultPfp from '../../postactions/profile-picture-svgrepo-com.svg'
-import { DBContext } from "../../DBMethods";
+import { DBContext } from "../DBMethods/DBMethods";
 
 const CommentItem = ({comment, postId}) => {
     const {removeComment, editComment, nightMode} = useContext(DBContext);

@@ -10,11 +10,11 @@ import { ReactComponent as CloseBtn } from '../../postactions/close-ellipse-svgr
 import defaultPfp from '../../postactions/profile-picture-svgrepo-com.svg'
 import CommentItem from '../commentItem/CommentItem'
 import SubmitComment from '../submitComment/SubmitComment'
-import { DBContext } from "../../DBMethods";
+import { DBContext } from "../DBMethods/DBMethods";
 
 
 const loadComments = (comment, postId, index) => {
-    return <CommentItem comment={comment} postId={postId} key={index} />
+    return <CommentItem comment={comment} postId={postId} key={comment.commentId} />
 }
 
 const incLikes = (post, editPost) => {

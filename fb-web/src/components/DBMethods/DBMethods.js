@@ -1,5 +1,5 @@
 import { useState, createContext } from 'react';
-import posts from './db'
+import posts from '../../db'
 
 export const DBContext = createContext();
 export const DBMethods = ({ children }) => {
@@ -12,7 +12,6 @@ export const DBMethods = ({ children }) => {
     //db methods
     const addUser = function (user) {
         setUsers([...users, user])
-        console.log("add user: ", user, " users: ", users)
     }
 
     const addPost = function (post) {
