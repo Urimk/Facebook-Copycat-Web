@@ -69,7 +69,7 @@ export const DBMethods = ({ children }) => {
     }
 
     const doesUserExist = function (usernameToCheck) {
-        return users.some((user) => user.username === usernameToCheck);
+        return users.some((user) => user.userName === usernameToCheck);
     }
 
     const getUsersNum = function () {
