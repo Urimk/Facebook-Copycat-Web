@@ -10,8 +10,8 @@ import { ReactComponent as CloseBtn } from '../../postactions/close-ellipse-svgr
 import defaultPfp from '../../postactions/profile-picture-svgrepo-com.svg'
 import CommentItem from '../commentItem/CommentItem'
 import SubmitComment from '../submitComment/SubmitComment'
+import UserPage from '../userPage/UserPage';
 import { DBContext } from "../DBMethods/DBMethods";
-
 
 const loadComments = (comment, postId, index) => {
     return <CommentItem comment={comment} postId={postId} key={comment.commentId} />
@@ -27,37 +27,29 @@ const incShares = (post, editPost) => {
     editPost(post)
 }
 
-const PostItem = ({post, connectedUser}) => {
-    const {removePost, editPost, removeComment, editComment, nightMode} = useContext(DBContext);
-    const [isEditing, setIsEditing] = useState(false)
-    const [content, setContent] = useState(post.content)
-    const [isOverlayVisible, setOverlayVisible] = useState(false);
-
-    const showOverlay = () => {
-        setOverlayVisible(true);
-    };
-
-    const hideOverlay = () => {
-        setOverlayVisible(false);
-    };
-
-    const copyPostLink = () => {
-
-    }
-
+const PostItem = ({ post, connectedUser }) => {
+    const { removePost, editPost, removeComment, editComment, nightMode } = useContext(DBContext);
+    const [isEditing, setIsEditing] = useState(false);
+    const [content, setContent] = useState(post.content);
+    const [showUserPage, setShowUserPage] = useState(false);
 
     const handleTextAreaChange = (e) => {
-        setContent(e.target.value)
+        setContent(e.target.value);
     }
 
     const saveEditedPost = () => {
         post.content = content;
         post.edited = true;
-        editPost(post)
-        setIsEditing(false)
+        editPost(post);
+        setIsEditing(false);
     }
 
+    const handleUserClick = () => {
+        setShowUserPage(true);
+    };
+
     const postId = post.postId;
+
     return (
         <div className="post" style={{ backgroundColor: nightMode ? '#0875af' : '' }}>
             <div>
@@ -65,41 +57,52 @@ const PostItem = ({post, connectedUser}) => {
                     {post.time.day + "/" + "" + post.time.month + "/" + post.time.year}
                 </div>
                 <EditBtn className="postAction editBtn button" onClick={() => { setIsEditing(true) }} />
-                <RemoveBtn className="postAction removeBtn button"
-                    onClick={() => removePost(post.postId)} />
-                <img className="posterPfp" src={post.authorPfp != "" ? post.authorPfp : defaultPfp} />
-                <div className="authorInfo">{post.authorName}</div>
+                <RemoveBtn className="postAction removeBtn button" onClick={() => removePost(post.postId)} />
+                <div className="user-info-container">
+                    <img
+                        className="posterPfp"
+                        src={post.authorPfp !== "" ? post.authorPfp : defaultPfp}
+                        alt="User"
+                        onClick={handleUserClick}
+                    />
+                    <div className="authorInfo" onClick={handleUserClick}>
+                        {post.authorName}
+                    </div>
+                </div>
             </div>
             <div className="postContent" style={{ background: nightMode ? '#0875af' : '' }}>
-                {post.img != "" ? (<img className="postImage" src={post.img} />) : null}
-                {isEditing ? (<div><textarea className="editTextArea" value={content} onChange={handleTextAreaChange}></textarea>
-                    <EnterBtn className="submitEditButton" onClick={saveEditedPost} />
-                </div>)
-                    : (<div className="postString" style={{ color: nightMode ? '#FFF' : '' }}>{content}</div>)}
+                {post.img !== "" ? (<img className="postImage" src={post.img} alt="Post" />) : null}
+                {isEditing ? (
+                    <div>
+                        <textarea className="editTextArea" value={content} onChange={handleTextAreaChange}></textarea>
+                        <EnterBtn className="submitEditButton" onClick={saveEditedPost} />
+                    </div>
+                ) : (
+                    <div className="postString" style={{ color: nightMode ? '#FFF' : '' }}>{content}</div>
+                )}
                 <div className="likeShareContainer">
                     <LikeBtn className="likeBtn button" onClick={() => incLikes(post, editPost)} />
                     <div className="likesCount">{post.likes}</div>
-                    <ShareBtn className="shareBtn button" onClick={() => {incShares(post, editPost); showOverlay()}}/>
+                    <ShareBtn className="shareBtn button" onClick={() => incShares(post, editPost)} />
                     <div className="sharesCount">{post.shares}</div>
                 </div>
-                {isOverlayVisible && (
-                    <div className="overlay">
-                        <CopyBtn className="copyBtn button" onClick={copyPostLink}/>
-                        <CloseBtn className="closeBtn button" onClick={hideOverlay}/>
-                    </div>
-                )}
             </div>
-
             <div className="comments">
-                {
-                    post.comments.map((comment, index) => {
-                        return loadComments(comment, postId, removeComment, editComment, nightMode, index);
-                    })}
+                {post.comments.map((comment, index) => {
+                    return loadComments(comment, postId, removeComment, editComment, nightMode, index);
+                })}
             </div>
-            <SubmitComment postId={postId} connectedUser={connectedUser} />
-
+            {/* UserPage component */}
+            {showUserPage && (
+                <UserPage
+                    userId={post.authorId}
+                    onClose={() => setShowUserPage(false)}
+                    // Add other necessary props for your UserPage component
+                />
+            )}
         </div>
     );
 }
 
 export default PostItem;
+
