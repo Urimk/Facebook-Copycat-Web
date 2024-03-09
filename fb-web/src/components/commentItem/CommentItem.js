@@ -6,7 +6,7 @@ import { ReactComponent as EnterBtn } from '../../postactions/send-alt-1-svgrepo
 import defaultPfp from '../../postactions/profile-picture-svgrepo-com.svg'
 import { DBContext } from "../DBMethods/DBMethods";
 
-const CommentItem = ({comment, postId}) => {
+const CommentItem = ({comment, post}) => {
     const {removeComment, editComment, nightMode} = useContext(DBContext);
     const [isEditing, setIsEditing] = useState(false)
     const [content, setContent] = useState(comment.content)
@@ -17,7 +17,7 @@ const CommentItem = ({comment, postId}) => {
     const saveEditedComment = () => {
         comment.content = content;
         comment.edited = true;
-        editComment(comment, postId)
+        editComment(comment, post)
         setIsEditing(false)
     }
 
@@ -28,7 +28,7 @@ const CommentItem = ({comment, postId}) => {
                     {comment.time.day + "/" + "" + comment.time.month + "/" + comment.time.year}</div>
                 <EditBtn className="commentAction editBtn button" onClick={() => setIsEditing(true)}/>
                 <RemoveBtn className="commentAction removeBtn button"
-                    onClick={() => removeComment(comment.commentId, postId)} />
+                    onClick={() => removeComment(comment.commentId, post)} />
                 <div className="commentAuthorInfo">
                     <img className="commenterPfp" src={comment.authorPfp != "" ? comment.authorPfp : defaultPfp}/>
                     <div>{comment.authorName}</div>

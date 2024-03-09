@@ -39,7 +39,7 @@ const SubmitPost = ({ connectedUser }) => {
     if (post.img == "" && post.content == "") {
       return;
     }
-    addPost(post);
+    addPost(post, connectedUser.userId);
 
     // Reset state after submission
     setPostContent('');

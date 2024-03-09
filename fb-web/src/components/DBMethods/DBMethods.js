@@ -1,100 +1,290 @@
-import { useState, createContext } from 'react';
-import posts from '../../db'
+import { useState, createContext } from "react";
+import posts from "../../db";
 
 export const DBContext = createContext();
 export const DBMethods = ({ children }) => {
-    const [postsList, setPostList] = useState(posts)
-    const [postId, setPostId] = useState(20)
-    const [users, setUsers] = useState([])
-    const [nightMode, changeNightMode] = useState(false)
-
+    const [postsList, setPostList] = useState([]);
+    var userToken = "";
+    const [nightMode, changeNightMode] = useState(false);
+    const baseUrl = 'http://localhost:3001/api'
 
     //db methods
     const addUser = function (user) {
-        setUsers([...users, user])
-    }
+        fetch(baseUrl + '/users', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(user),
 
-    const addPost = function (post) {
-        post.postId = postId;
-        setPostId(postId + 1);
-        setPostList([...postsList, post])
-    }
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throwHttpError(response.status);
+                }
+            })
+            .catch(catchHttpError)
+        return true;
+    };
 
-    const removePost = function (postIdToRemove) {
-        const updatedPosts = postsList.filter(post => post.postId != postIdToRemove)
-        setPostList(updatedPosts);
-    }
+    const addPost = async function (post, userId) {
+        const userToken = localStorage.getItem('userToken');
+        const response = await fetch(baseUrl + "/users/" + userId + "/posts", {
+            method: "POST",
+            headers: {
+                Authorization: `Bearer ${userToken}`,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(post),
+        })
+                if (!response.ok) {
+                    throwHttpError(response.status);
+                }
+                const data = await response.json();
+                post.postId = data.postId;
+                setPostList((prevPostsList) => [...prevPostsList, post]);
+                console.log(postsList);
+            
+    };
 
-    const addComment = function (comment, postIdToChange) {
-        const updatedPost = postsList.find(post => post.postId == postIdToChange);
-        if (updatedPost) {
-            // add 1 to highest comment id and give the new id to the new comment
-            var max = 0;
-            updatedPost.comments.forEach(comment => {
-                max = max >= comment.commentId ? max : comment.commentId
+    const removePost = function (post) {
+        const userToken = localStorage.getItem('userToken');
+        fetch(baseUrl + "/users/" + post.authorId + "posts/" + post.postId, {
+            method: "DELETE",
+            headers: {
+                Authorization: `Bearer ${userToken}`,
+            },
+        })
+            .then(response => {
+                if (response.ok) {
+                    const updatedPosts = postsList.filter(
+                        (oldpost) => oldpost.postId != post.postId);
+                    setPostList(updatedPosts);
+                }
+                else {
+                    throwHttpError(response.status);
+                }
+            })
+            .catch(catchHttpError)
+    };
 
-            });
-            comment.commentId = max + 1
-            const updatedComments = updatedPost.comments
-            updatedComments.push(comment)
-            updatedPost.comments = updatedComments;
-            editPost(updatedPost)
-        }
+    const addComment = function (comment, post) {
+        const userToken = localStorage.getItem('userToken');
+        fetch(baseUrl + '/users/' + post.authorId + '/posts/' + post.postId + '/comments', {
+            method: "PUT",
+            headers: {
+                Authorization: `Bearer ${userToken}`,
+            },
+            body: JSON.stringify(comment),
+        })
+            .then(response => {
+                if (!response.ok) {
+                    //make sure response was ok
+                    throwHttpError(response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                comment.commentId = data.commentId;
+                const updatedPost = postsList.find((oldPost) => oldPost.postId == post.postId);
+                if (updatedPost) {
+                    // add 1 to highest comment id and give the new id to the new comment
+                    const updatedComments = updatedPost.comments;
+                    updatedComments.push(comment);
+                    updatedPost.comments = updatedComments;
+                    const updatedPosts = postsList.map(
+                        post => post.postId == updatedPost.postId ? updatedPost : post
+                    );
+                    setPostList(updatedPosts);
+                }
+            })
+            .catch(catchHttpError)
+    };
 
-    }
+    const editComment = function (editedComment, fatherPost) {
+        const userToken = localStorage.getItem('userToken');
+        fetch(baseUrl + '/users/' + fatherPost.authorId + '/posts/' + fatherPost.postId + '/comments/' + editComment.commentId, {
+            method: "PUT",
+            headers: {
+                Authorization: `Bearer ${userToken}`,
+            },
+            body: JSON.stringify(editComment),
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throwHttpError(response.status);
+                }
+                //response was ok, modify displayed comments
+                var updatedPost = postsList.find((post) => post.postId == fatherPost.postId);
+                const updatedComments = updatedPost.comments.map((comment) =>
+                    comment.commentId == editedComment.commentId ? editedComment : comment
+                );
+                updatedPost.comments = updatedComments;
+                const updatedPosts = postsList.map(
+                    post => post.postId == updatedPost.postId ? updatedPost : post
+                );
+                setPostList(updatedPosts);
+            })
+            .catch(catchHttpError);
+    };
 
-    const editComment = function (editedComment, postIdToChange) {
-        var updatedPost = postsList.find(post => post.postId == postIdToChange);
-        const updatedComments = updatedPost.comments.map(
-            comment => comment.commentId == editedComment.commentId ? editedComment : comment
-        );
-        updatedPost.comments = updatedComments
-        editPost(updatedPost)
-    }
+    const removeComment = function (commentId, fatherPost) {
+        const userToken = localStorage.getItem('userToken');
+        fetch(baseUrl + '/users/' + fatherPost.authorId + '/posts/' + fatherPost.postId + '/comments/' + editComment.commentId, {
+            method: "DELETE",
+            headers: {
+                Authorization: `Bearer ${userToken}`,
+            },
+            body: JSON.stringify(editComment),
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throwHttpError(response.status);
+                }
+                const updatedPost = postsList.find((post) => post.postId == fatherPost.postId);
+                if (updatedPost) {
+                    const updatedComments = updatedPost.comments.filter(
+                        (comment) => comment.commentId != commentId
+                    );
+                    updatedPost.comments = updatedComments;
+                    const updatedPosts = postsList.map(
+                        post => post.postId == updatedPost.postId ? updatedPost : post
+                    );
+                    setPostList(updatedPosts);
+                }
+            })
+            .catch(catchHttpError);
 
-    const removeComment = function (commentId, postIdToChange) {
-        const updatedPost = postsList.find(post => post.postId == postIdToChange);
-        if (updatedPost) {
-            const updatedComments = updatedPost.comments.filter(comment => comment.commentId != commentId)
-            updatedPost.comments = updatedComments;
-            editPost(updatedPost)
-        }
-    }
+    };
 
     const editPost = function (editedPost) {
-        const updatedPosts = postsList.map(
-            post => post.postId == editedPost.postId ? editedPost : post
-        );
-        setPostList(updatedPosts);
+        const userToken = localStorage.getItem('userToken');
+        fetch(baseUrl + '/users/' + editedPost.authorId + '/posts/' + editedPost.postId, {
+            method: "PUT",
+            headers: {
+                Authorization: `Bearer ${userToken}`,
+            },
+            body: JSON.stringify(editedPost),
+        })
+            .then(response => {
+                if (response.ok) {
+                    //update local posts list with the edit made to the post
+                    const updatedPosts = postsList.map((post) =>
+                        post.postId == editedPost.postId ? editedPost : post);
+                    setPostList(updatedPosts);
+                }
+                else {
+                    throwHttpError(response.status);
+                }
+            })
+            .catch(catchHttpError);
+    };
+
+    const throwHttpError = function (status) {
+        if (status === 401) {
+            throw new Error('UNAUTHORIZED ATTEMPT')
+        }
+        else {
+            throw new Error('HTTP ERROR')
+        }
     }
+
+    const catchHttpError = function (e) {
+        if (e.message.includes('UNAUTHORIZED')) {
+            //LOG OUT AND REMOVE JWT
+        }
+        if (e.message.includes('HTTP')) {
+            //generic error msg
+        }
+    };
 
     const doesUserExist = function (usernameToCheck) {
-        return users.some((user) => user.userName === usernameToCheck);
-    }
+        return false;
+    };
 
-    const getUsersNum = function () {
-        return users.length;
-    }
+    const loginUser = async function (loginInfo) {
+        const response = await fetch(baseUrl + "/tokens", {
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ userName: loginInfo.userName, userPass: loginInfo.userPass }),
+        })
+        if (!response.ok) {
+            throwHttpError(response.status);
+        }
+        userToken = (await response.json()).token;
+        // first part of the token is a payload with user id
+        const decodedPayload = JSON.parse(atob(userToken.split('.')[1]));
+        var result = userToken;
+        if (result != '') {
+            localStorage.setItem('userToken', userToken)
+            return {userName: loginInfo.userName, userId: decodedPayload.userId};
+        }
+        return null;
 
-    const loginUser = function (loginInfo) {
-        var result = null;
-        users.forEach(user => {
-            if ((user.userName == loginInfo.userName) && (user.userPass == loginInfo.userPass)) {
-                result = user;
+    };
+
+    const fetchPosts = () => {
+        fetch(baseUrl + '/posts', {
+            headers: {
+                Authorization: `Bearer ${userToken}`,
+            },
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throwHttpError(response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                setPostList(data);
+            })
+            .catch(catchHttpError);
+    };
+
+    const fetchUsersPosts = (userId) => {
+        fetch(
+            baseUrl + "/users/" + userId + "/posts",
+            {
+                headers: {
+                    Authorization: `Bearer ${userToken}`,
+                },
             }
-        });
-        console.log(users)
-        return result;
-    }
+        )
+            .then(response => {
+                if (!response.ok) {
+                    throwHttpError(response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                const posts = data.posts;
+                setPostList(posts);
+            })
+            .catch(catchHttpError);
+    };
+
     const contextValue = {
-        addUser, doesUserExist, getUsersNum, loginUser,
-        addPost, removePost, editPost, postsList,
-        addComment, removeComment, editComment,
-        nightMode, changeNightMode
+        addUser,
+        doesUserExist,
+        loginUser,
+        addPost,
+        removePost,
+        editPost,
+        postsList,
+        addComment,
+        removeComment,
+        editComment,
+        nightMode,
+        changeNightMode,
+        fetchPosts,
+        fetchUsersPosts,
+    };
 
-    }
-
-    return (<DBContext.Provider value={contextValue}>{children}</DBContext.Provider>)
-}
+    return (
+        <DBContext.Provider value={contextValue}>{children}</DBContext.Provider>
+    );
+};
 
 export default DBMethods;

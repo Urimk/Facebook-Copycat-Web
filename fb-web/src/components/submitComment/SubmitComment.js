@@ -4,7 +4,7 @@ import { ReactComponent as EnterBtn } from '../../postactions/send-alt-1-svgrepo
 import './SubmitComment.css'
 import {DBContext} from "../DBMethods/DBMethods";
 
-const SubmitComment = ({ connectedUser, postId}) => {
+const SubmitComment = ({ connectedUser, post}) => {
   const {addComment, nightMode} = useContext(DBContext);
   const [commentContent, setCommentContent] = useState('');
 
@@ -24,7 +24,7 @@ const SubmitComment = ({ connectedUser, postId}) => {
         authorId: connectedUser.userId, time: time, edited: false,
         content: commentContent, authorName: connectedUser.userNick, authorPfp: connectedUser.userPfp
     }
-    addComment(comment, postId);
+    addComment(comment, post);
 
     // Reset state after submission
     setCommentContent('');

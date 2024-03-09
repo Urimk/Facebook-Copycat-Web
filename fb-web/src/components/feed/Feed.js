@@ -15,6 +15,9 @@ const Feed = () => {
     const { state } = useLocation();
     const connectedUser = state ? state.user: null;
     const navigate = useNavigate();
+    const fetchPosts = useContext(DBContext).fetchPosts;
+
+    fetchPosts();
 
     const loadPosts = (post, index) => {
         return <PostItem post={post} connectedUser={connectedUser} key={index} />
