@@ -9,23 +9,33 @@ export const DBMethods = ({ children }) => {
     const baseUrl = 'http://localhost:3001/api'
 
     //db methods
-    const addUser = function (user) {
-        fetch(baseUrl + '/users', {
+    const addUser = async function (user) {
+        var response = await fetch(baseUrl + '/users', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify(user),
 
-        })
-            .then(response => {
-                if (!response.ok) {
-                    throwHttpError(response.status);
-                }
-            })
-            .catch(catchHttpError)
+        });
+        if (!response.ok) {
+            throwHttpError(response.status);
+        }
         return true;
     };
+
+    const getUser = async function (userId) {
+        var response = await fetch(baseUrl + '/users/' + userId, {
+            headers: {
+                Authorization: `Bearer ${userToken}`,
+            }
+        })
+        if (!response.ok) {
+            throwHttpError(response.status);
+        }
+        response = await response.json();
+        return response;
+    }
 
     const addPost = async function (post, userId) {
         const userToken = localStorage.getItem('userToken');
@@ -37,19 +47,19 @@ export const DBMethods = ({ children }) => {
             },
             body: JSON.stringify(post),
         })
-                if (!response.ok) {
-                    throwHttpError(response.status);
-                }
-                const data = await response.json();
-                post.postId = data.postId;
-                setPostList((prevPostsList) => [...prevPostsList, post]);
-                console.log(postsList);
-            
+        if (!response.ok) {
+            throwHttpError(response.status);
+        }
+        const data = await response.json();
+        post.postId = data.postId;
+        setPostList((prevPostsList) => [...prevPostsList, post]);
+        console.log(postsList);
+
     };
 
     const removePost = function (post) {
         const userToken = localStorage.getItem('userToken');
-        fetch(baseUrl + "/users/" + post.authorId + "posts/" + post.postId, {
+        fetch(baseUrl + "/users/" + post.authorId + "/posts/" + post.postId, {
             method: "DELETE",
             headers: {
                 Authorization: `Bearer ${userToken}`,
@@ -135,7 +145,6 @@ export const DBMethods = ({ children }) => {
             headers: {
                 Authorization: `Bearer ${userToken}`,
             },
-            body: JSON.stringify(editComment),
         })
             .then(response => {
                 if (!response.ok) {
@@ -160,9 +169,10 @@ export const DBMethods = ({ children }) => {
     const editPost = function (editedPost) {
         const userToken = localStorage.getItem('userToken');
         fetch(baseUrl + '/users/' + editedPost.authorId + '/posts/' + editedPost.postId, {
-            method: "PUT",
+            method: "PATCH",
             headers: {
                 Authorization: `Bearer ${userToken}`,
+                'Content-Type': 'application/json',
             },
             body: JSON.stringify(editedPost),
         })
@@ -219,7 +229,7 @@ export const DBMethods = ({ children }) => {
         var result = userToken;
         if (result != '') {
             localStorage.setItem('userToken', userToken)
-            return {userName: loginInfo.userName, userId: decodedPayload.userId};
+            return { userName: loginInfo.userName, userId: decodedPayload.userId };
         }
         return null;
 
@@ -269,6 +279,7 @@ export const DBMethods = ({ children }) => {
         addUser,
         doesUserExist,
         loginUser,
+        getUser,
         addPost,
         removePost,
         editPost,

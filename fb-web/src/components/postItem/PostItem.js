@@ -1,4 +1,5 @@
 import React, { useState, useContext } from "react";
+import { useNavigate } from "react-router-dom";
 import './PostItem.css'
 import { ReactComponent as LikeBtn } from '../../postactions/like-svgrepo-com.svg'
 import { ReactComponent as ShareBtn } from '../../postactions/share-svgrepo-com.svg'
@@ -27,11 +28,12 @@ const incShares = (post, editPost) => {
     editPost(post)
 }
 
-const PostItem = ({post, connectedUser}) => {
-    const {removePost, editPost, removeComment, editComment, nightMode} = useContext(DBContext);
+const PostItem = ({ post, connectedUser }) => {
+    const { removePost, editPost, removeComment, editComment, nightMode } = useContext(DBContext);
     const [isEditing, setIsEditing] = useState(false)
     const [content, setContent] = useState(post.content)
     const [isOverlayVisible, setOverlayVisible] = useState(false);
+    const navigate = useNavigate()
 
     const showOverlay = () => {
         setOverlayVisible(true);
@@ -62,13 +64,17 @@ const PostItem = ({post, connectedUser}) => {
         <div className="post" style={{ backgroundColor: nightMode ? '#0875af' : '' }}>
             <div>
                 <div className="date" style={{ color: nightMode ? '#FFF' : '' }}>
-                    {post.time.day + "/" + "" + post.time.month + "/" + post.time.year}
+                    {post.postTime}
                 </div>
+                <div style={{ display: connectedUser.userId === post.authorId ? 'block' : 'none'}}>
                 <EditBtn className="postAction editBtn button" onClick={() => { setIsEditing(true) }} />
                 <RemoveBtn className="postAction removeBtn button"
                     onClick={() => removePost(post)} />
-                <img className="posterPfp" src={post.authorPfp != "" ? post.authorPfp : defaultPfp} />
-                <div className="authorInfo">{post.authorName}</div>
+                    </div>
+                <div onClick={() => navigate('/feed/' + post.authorId, { state: { user: connectedUser } })}>
+                    <img className="posterPfp" src={post.authorPfp != "" ? post.authorPfp : defaultPfp} />
+                    <div className="authorInfo">{post.authorName}</div>
+                </div>
             </div>
             <div className="postContent" style={{ background: nightMode ? '#0875af' : '' }}>
                 {post.img != "" ? (<img className="postImage" src={post.img} />) : null}
@@ -79,13 +85,13 @@ const PostItem = ({post, connectedUser}) => {
                 <div className="likeShareContainer">
                     <LikeBtn className="likeBtn button" onClick={() => incLikes(post, editPost)} />
                     <div className="likesCount">{post.likes}</div>
-                    <ShareBtn className="shareBtn button" onClick={() => {incShares(post, editPost); showOverlay()}}/>
+                    <ShareBtn className="shareBtn button" onClick={() => { incShares(post, editPost); showOverlay() }} />
                     <div className="sharesCount">{post.shares}</div>
                 </div>
                 {isOverlayVisible && (
                     <div className="overlay">
-                        <CopyBtn className="copyBtn button" onClick={copyPostLink}/>
-                        <CloseBtn className="closeBtn button" onClick={hideOverlay}/>
+                        <CopyBtn className="copyBtn button" onClick={copyPostLink} />
+                        <CloseBtn className="closeBtn button" onClick={hideOverlay} />
                     </div>
                 )}
             </div>

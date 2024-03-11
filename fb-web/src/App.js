@@ -13,7 +13,7 @@ function App() {
       <Routes>
         <Route path='/login' element={<Login/>}></Route>
         <Route path='/register' element={<Register/>}/>
-        <Route path='/feed' element={<Feed/>}></Route>
+        <Route path='/feed/:wallId?' element={<Feed/>}></Route>
         <Route path='/' element={<Navigate to={'/login'}/>}/>
       </Routes>
       </BrowserRouter>

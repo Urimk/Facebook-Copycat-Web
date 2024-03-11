@@ -1,5 +1,5 @@
-import React, { useContext } from "react";
-import { Navigate, useLocation, useNavigate} from "react-router-dom";
+import React, { useContext, useEffect, useRef, useState } from "react";
+import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import PostItem from "../postItem/PostItem";
 import { ReactComponent as LogoutBtn } from '../../postactions/logout-2-svgrepo-com.svg'
 import { ReactComponent as NightModeBtn } from '../../postactions/night-svgrepo-com.svg'
@@ -10,14 +10,30 @@ import { DBContext } from "../DBMethods/DBMethods";
 
 
 const Feed = () => {
-    const {nightMode, changeNightMode} = useContext(DBContext);
+    var { wallId } = useParams();
+    const { nightMode, changeNightMode } = useContext(DBContext);
     const posts = useContext(DBContext).postsList;
     const { state } = useLocation();
-    const connectedUser = state ? state.user: null;
+    const connectedUser = state ? state.user : null;
+    const [loggedUserInfo, setLoggedUserInfo] = useState(null)
     const navigate = useNavigate();
+    const fetchUsersPosts = useContext(DBContext).fetchUsersPosts;
     const fetchPosts = useContext(DBContext).fetchPosts;
+    const getUser = useContext(DBContext).getUser;
+    const pfpRef = useRef(null);
+    if (wallId) {
+        //current page is someone's wall
+        fetchUsersPosts(wallId);
+    }
+    else {
+        //current page is main feed
+        fetchPosts();
+    }
 
-    fetchPosts();
+    const getLoggedUserInfo = async () => {
+        const user = await getUser(connectedUser.userId)
+        setLoggedUserInfo(user);
+    }
 
     const loadPosts = (post, index) => {
         return <PostItem post={post} connectedUser={connectedUser} key={index} />
@@ -27,16 +43,30 @@ const Feed = () => {
         changeNightMode(!nightMode);
     }
 
+    const setPfp = async () => {
+        // get pfp or wall user if we're viewing a wall, if not get of connected user
+        const userId = wallId ? wallId : connectedUser.userId;
+        const user = await getUser(userId);
+        if (pfpRef.current) {
+            pfpRef.current.src = user.userPfp;
+        }
+    }
+    useEffect(() => {
+        getLoggedUserInfo();
+    }, []);
+    setPfp();
+
+
     if (connectedUser != null) {
-        return (<div className="feed" style={{background: nightMode ? '#0060df' : ''}}>
-            <div className="logo" style={{color: nightMode ? '#000' : ''}}>Facebook</div>
+        return (<div className="feed" style={{ background: nightMode ? '#0060df' : '' }}>
+            <div className="logo" style={{ color: nightMode ? '#000' : '' }}>Facebook</div>
             <div className="userHeader">
-                <img className="pfp-image" src={connectedUser.userPfp != '' ? connectedUser.userPfp: defaultPfp} />
-                <SubmitPost className="submitPost" connectedUser={connectedUser}/>
+                <img ref={pfpRef} className="pfp-image" src={connectedUser.userPfp != '' ? connectedUser.userPfp : defaultPfp} />
+                <SubmitPost className="submitPost" connectedUser={loggedUserInfo} />
             </div>
             <div className="topRightButtons">
-                <LogoutBtn className="logoutBtn" onClick={() => navigate("/login")}/>
-                <NightModeBtn className="nightModeBtn" onClick={toggleNightMode}/>
+                <LogoutBtn className="logoutBtn" onClick={() => navigate("/login")} />
+                <NightModeBtn className="nightModeBtn" onClick={toggleNightMode} />
             </div>
             <div className="posts">
                 {
