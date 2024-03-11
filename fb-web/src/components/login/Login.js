@@ -16,9 +16,9 @@ const Login = () => {
 
   const navigate = useNavigate()
 
-  const attemptLogin = function () {
+  const attemptLogin = async function () {
     var loginInfo = { 'userName': usernameBox.current.value, "userPass": passwordBox.current.value }
-    var connectedUser = loginFunc(loginInfo);
+    var connectedUser = await loginFunc(loginInfo);
     if (connectedUser != null) {
       //authentication was successful
       navigate("/feed", { state: { user: connectedUser } })

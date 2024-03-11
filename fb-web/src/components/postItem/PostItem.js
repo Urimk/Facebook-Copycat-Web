@@ -13,8 +13,8 @@ import SubmitComment from '../submitComment/SubmitComment'
 import { DBContext } from "../DBMethods/DBMethods";
 
 
-const loadComments = (comment, postId, index) => {
-    return <CommentItem comment={comment} postId={postId} key={comment.commentId} />
+const loadComments = (comment, post, index) => {
+    return <CommentItem comment={comment} post={post} key={comment.commentId} />
 }
 
 const incLikes = (post, editPost) => {
@@ -66,7 +66,7 @@ const PostItem = ({post, connectedUser}) => {
                 </div>
                 <EditBtn className="postAction editBtn button" onClick={() => { setIsEditing(true) }} />
                 <RemoveBtn className="postAction removeBtn button"
-                    onClick={() => removePost(post.postId)} />
+                    onClick={() => removePost(post)} />
                 <img className="posterPfp" src={post.authorPfp != "" ? post.authorPfp : defaultPfp} />
                 <div className="authorInfo">{post.authorName}</div>
             </div>
@@ -93,10 +93,10 @@ const PostItem = ({post, connectedUser}) => {
             <div className="comments">
                 {
                     post.comments.map((comment, index) => {
-                        return loadComments(comment, postId, removeComment, editComment, nightMode, index);
+                        return loadComments(comment, post, removeComment, editComment, nightMode, index);
                     })}
             </div>
-            <SubmitComment postId={postId} connectedUser={connectedUser} />
+            <SubmitComment post={post} connectedUser={connectedUser} />
 
         </div>
     );

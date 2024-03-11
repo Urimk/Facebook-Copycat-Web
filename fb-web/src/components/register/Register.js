@@ -12,7 +12,7 @@ import { DBContext } from '../DBMethods/DBMethods.js';
 
 
 const Register = () => {
-  const {doesUserExist, getUsersNum, addUser, nightMode} = useContext(DBContext);
+  const { doesUserExist, addUser, nightMode } = useContext(DBContext);
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     userName: '',
@@ -80,19 +80,21 @@ const Register = () => {
         setShowPopup(true);
         setErrors({ userNameError: 'Username is already taken' });
       } else {
-        const newUser = { ...formData, userId: getUsersNum() + 1 , userPfp: pfpImageUrl};
-        addUser(newUser);
+        const newUser = { ...formData, userPfp: pfpImageUrl };
+        console.log(newUser);
+        if (addUser(newUser)) {
 
-        navigate('/login');
+          navigate('/login');
 
-        setFormData({
-          userName: '',
-          userPass: '',
-          confirmPassword: '',
-          userNick: '',
-          userPfp: '',
-        });
-        setErrors({});
+          setFormData({
+            userName: '',
+            userPass: '',
+            confirmPassword: '',
+            userNick: '',
+            userPfp: '',
+          });
+          setErrors({});
+        }
       }
     };
   }
@@ -164,7 +166,7 @@ const Register = () => {
           </label>
           {pfpImageUrl && (
             <div>
-              <img id="pfp_preview" src={pfpImageUrl}/>
+              <img id="pfp_preview" src={pfpImageUrl} />
             </div>
           )}
           <br />
