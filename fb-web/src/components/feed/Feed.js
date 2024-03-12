@@ -6,6 +6,7 @@ import { ReactComponent as NightModeBtn } from '../../postactions/night-svgrepo-
 import './Feed.css'
 import SubmitPost from "../submitPost/SubmitPost";
 import defaultPfp from '../../postactions/profile-picture-svgrepo-com.svg'
+import { ReactComponent as AddFriendButton } from '../../postactions/add-friend-svgrepo-com.svg'
 import { DBContext } from "../DBMethods/DBMethods";
 
 
@@ -20,14 +21,20 @@ const Feed = () => {
     const fetchUsersPosts = useContext(DBContext).fetchUsersPosts;
     const fetchPosts = useContext(DBContext).fetchPosts;
     const getUser = useContext(DBContext).getUser;
+    const addFriend = useContext(DBContext).addFriend;
     const pfpRef = useRef(null);
-    if (wallId) {
-        //current page is someone's wall
-        fetchUsersPosts(wallId);
-    }
-    else {
-        //current page is main feed
-        fetchPosts();
+    const username = useRef(null);
+    const addFriendBtn = useRef(null);
+
+    const getFeedPosts = () => {
+        if (wallId) {
+            //current page is someone's wall
+            fetchUsersPosts(wallId);
+        }
+        else {
+            //current page is main feed
+            fetchPosts();
+        }
     }
 
     const getLoggedUserInfo = async () => {
@@ -50,11 +57,17 @@ const Feed = () => {
         if (pfpRef.current) {
             pfpRef.current.src = user.userPfp;
         }
+        if (username.current) {
+            username.current.textContent = user.userNick;
+        }
     }
     useEffect(() => {
         getLoggedUserInfo();
     }, []);
     setPfp();
+    useEffect(() => {
+        getFeedPosts();
+    }, [wallId]);
 
 
     if (connectedUser != null) {
@@ -62,7 +75,14 @@ const Feed = () => {
             <div className="logo" style={{ color: nightMode ? '#000' : '' }}>Facebook</div>
             <div className="userHeader">
                 <img ref={pfpRef} className="pfp-image" src={connectedUser.userPfp != '' ? connectedUser.userPfp : defaultPfp} />
-                <SubmitPost className="submitPost" connectedUser={loggedUserInfo} />
+                {!wallId ?
+                    // if regular feed
+                    (<SubmitPost className="submitPost" connectedUser={loggedUserInfo} />)
+                    :
+                    // if user wall
+                    (<div><div ref={username}/><AddFriendButton ref={addFriendBtn} className="submitButton button" onClick={() => addFriend(wallId).then(() => {addFriendBtn.current.style.fill = 'green';
+                addFriendBtn.current.style.backgroundColor ='gray'})}/></div>)
+                }
             </div>
             <div className="topRightButtons">
                 <LogoutBtn className="logoutBtn" onClick={() => navigate("/login")} />

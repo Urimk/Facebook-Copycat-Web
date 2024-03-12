@@ -1,5 +1,5 @@
 import { useState, createContext } from "react";
-import posts from "../../db";
+import { useNavigate } from "react-router-dom";
 
 export const DBContext = createContext();
 export const DBMethods = ({ children }) => {
@@ -7,6 +7,7 @@ export const DBMethods = ({ children }) => {
     var userToken = "";
     const [nightMode, changeNightMode] = useState(false);
     const baseUrl = 'http://localhost:3001/api'
+    const navigate = useNavigate()
 
     //db methods
     const addUser = async function (user) {
@@ -25,6 +26,7 @@ export const DBMethods = ({ children }) => {
     };
 
     const getUser = async function (userId) {
+        const userToken = localStorage.getItem('userToken');
         var response = await fetch(baseUrl + '/users/' + userId, {
             headers: {
                 Authorization: `Bearer ${userToken}`,
@@ -191,12 +193,13 @@ export const DBMethods = ({ children }) => {
     };
 
     const throwHttpError = function (status) {
-        if (status === 401) {
+        /*if (status === 401) {
             throw new Error('UNAUTHORIZED ATTEMPT')
         }
         else {
             throw new Error('HTTP ERROR')
-        }
+        }*/
+        navigate('/login', { state: { error: 'yes'} });
     }
 
     const catchHttpError = function (e) {
@@ -236,6 +239,7 @@ export const DBMethods = ({ children }) => {
     };
 
     const fetchPosts = () => {
+        const userToken = localStorage.getItem('userToken');
         fetch(baseUrl + '/posts', {
             headers: {
                 Authorization: `Bearer ${userToken}`,
@@ -254,6 +258,7 @@ export const DBMethods = ({ children }) => {
     };
 
     const fetchUsersPosts = (userId) => {
+        const userToken = localStorage.getItem('userToken');
         fetch(
             baseUrl + "/users/" + userId + "/posts",
             {
@@ -269,11 +274,25 @@ export const DBMethods = ({ children }) => {
                 return response.json();
             })
             .then(data => {
-                const posts = data.posts;
+                const posts = data;
                 setPostList(posts);
             })
             .catch(catchHttpError);
     };
+
+    const addFriend = async (userId) => {
+        const userToken = localStorage.getItem('userToken');
+        console.log("TOKEN??? ", userToken);
+        var response = await fetch(baseUrl + "/users/" + userId + "/friends",
+            {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${userToken}`,
+                }
+            });
+    if (!response.ok) {
+    }
+    }
 
     const contextValue = {
         addUser,
@@ -291,6 +310,7 @@ export const DBMethods = ({ children }) => {
         changeNightMode,
         fetchPosts,
         fetchUsersPosts,
+        addFriend,
     };
 
     return (

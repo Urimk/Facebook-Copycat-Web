@@ -8,16 +8,16 @@ import DBMethods from './components/DBMethods/DBMethods';
 function App() {
   return (
     <div className="App">
-      <DBMethods>
       <BrowserRouter>
+      <DBMethods>
       <Routes>
         <Route path='/login' element={<Login/>}></Route>
         <Route path='/register' element={<Register/>}/>
         <Route path='/feed/:wallId?' element={<Feed/>}></Route>
         <Route path='/' element={<Navigate to={'/login'}/>}/>
       </Routes>
-      </BrowserRouter>
       </DBMethods>
+      </BrowserRouter>
     </div>
   );
 };
