@@ -7,7 +7,7 @@ import { DBContext } from "../DBMethods/DBMethods";
 const SubmitPost = ({ connectedUser }) => {
   const {addPost, nightMode} = useContext(DBContext);
   const [postContent, setPostContent] = useState('');
-  const [postImageUrl, setPostImageUrl] = useState('');
+  const [postImage, setPostImage] = useState('');
 
   const handleContentChange = (e) => {
     setPostContent(e.target.value);
@@ -17,22 +17,23 @@ const SubmitPost = ({ connectedUser }) => {
   // After handling the image upload save the image locally
   const handleImageUpload = (event) => {
     const file = event.target.files[0];
-    const imageUrl = URL.createObjectURL(file);
-    setPostImageUrl(imageUrl);
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64Img = reader.result;
+        setPostImage(base64Img);
+      }
+      reader.readAsDataURL(file);
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const currentTime = new Date();
-    const time = {
-      year: currentTime.getFullYear(), month: currentTime.getMonth() + 1, day: currentTime.getDate(),
-      hour: currentTime.getHours(), minute: currentTime.getMinutes()
-    }
 
     var post = {
-      likes: 0, shares: 0, authorId: connectedUser.userId, time: time, edited: false,
-      content: postContent, authorName: connectedUser.userNick, authorPfp: connectedUser.userPfp, img: postImageUrl,
+      likes: 0, shares: 0, authorId: connectedUser.userId, postTime: 'now', edited: false,
+      content: postContent, authorName: connectedUser.userNick, authorPfp: connectedUser.userPfp, img: postImage,
       comments: []
     }
 
@@ -43,7 +44,7 @@ const SubmitPost = ({ connectedUser }) => {
 
     // Reset state after submission
     setPostContent('');
-    setPostImageUrl('');
+    setPostImage('');
   };
 
   return (
@@ -56,9 +57,9 @@ const SubmitPost = ({ connectedUser }) => {
           onChange={handleContentChange}
           style={{ background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : '' }}
         ></textarea>
-        {postImageUrl != '' && (
+        {postImage != '' && (
           <div>
-            <img src={postImageUrl} className="submitImage" />
+            <img src={postImage} className="submitImage" />
           </div>
         )}
         <label className="submitLabel">

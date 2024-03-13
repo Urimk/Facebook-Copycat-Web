@@ -25,7 +25,7 @@ const Register = () => {
 
   const [errors, setErrors] = useState({});
   const [showPopup, setShowPopup] = useState(false);
-  const [pfpImageUrl, setPfpImageUrl] = useState('');
+  const [pfpImage, setPfpImage] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -40,8 +40,14 @@ const Register = () => {
   // After handling the image upload save the image locally
   const handleImageUpload = (event) => {
     const file = event.target.files[0];
-    const imageUrl = URL.createObjectURL(file);
-    setPfpImageUrl(imageUrl);
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64Img = reader.result;
+        setPfpImage(base64Img);
+      }
+      reader.readAsDataURL(file);
+    }
   };
 
 
@@ -80,7 +86,7 @@ const Register = () => {
         setShowPopup(true);
         setErrors({ userNameError: 'Username is already taken' });
       } else {
-        const newUser = { ...formData, userPfp: pfpImageUrl };
+        const newUser = { ...formData, userPfp: pfpImage };
         console.log(newUser);
         if (addUser(newUser)) {
 
@@ -164,9 +170,9 @@ const Register = () => {
               Select File
             </label>
           </label>
-          {pfpImageUrl && (
+          {pfpImage && (
             <div>
-              <img id="pfp_preview" src={pfpImageUrl} />
+              <img id="pfp_preview" src={pfpImage} />
             </div>
           )}
           <br />

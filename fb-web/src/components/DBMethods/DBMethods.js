@@ -1,5 +1,5 @@
 import { useState, createContext } from "react";
-import posts from "../../db";
+import { useNavigate } from "react-router-dom";
 
 export const DBContext = createContext();
 export const DBMethods = ({ children }) => {
@@ -7,25 +7,37 @@ export const DBMethods = ({ children }) => {
     var userToken = "";
     const [nightMode, changeNightMode] = useState(false);
     const baseUrl = 'http://localhost:3001/api'
+    const navigate = useNavigate()
 
     //db methods
-    const addUser = function (user) {
-        fetch(baseUrl + '/users', {
+    const addUser = async function (user) {
+        var response = await fetch(baseUrl + '/users', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify(user),
 
-        })
-            .then(response => {
-                if (!response.ok) {
-                    throwHttpError(response.status);
-                }
-            })
-            .catch(catchHttpError)
+        });
+        if (!response.ok) {
+            throwHttpError(response.status);
+        }
         return true;
     };
+
+    const getUser = async function (userId) {
+        const userToken = localStorage.getItem('userToken');
+        var response = await fetch(baseUrl + '/users/' + userId, {
+            headers: {
+                Authorization: `Bearer ${userToken}`,
+            }
+        })
+        if (!response.ok) {
+            throwHttpError(response.status);
+        }
+        response = await response.json();
+        return response;
+    }
 
     const addPost = async function (post, userId) {
         const userToken = localStorage.getItem('userToken');
@@ -37,19 +49,19 @@ export const DBMethods = ({ children }) => {
             },
             body: JSON.stringify(post),
         })
-                if (!response.ok) {
-                    throwHttpError(response.status);
-                }
-                const data = await response.json();
-                post.postId = data.postId;
-                setPostList((prevPostsList) => [...prevPostsList, post]);
-                console.log(postsList);
-            
+        if (!response.ok) {
+            throwHttpError(response.status);
+        }
+        const data = await response.json();
+        post.postId = data.postId;
+        setPostList((prevPostsList) => [...prevPostsList, post]);
+        console.log(postsList);
+
     };
 
     const removePost = function (post) {
         const userToken = localStorage.getItem('userToken');
-        fetch(baseUrl + "/users/" + post.authorId + "posts/" + post.postId, {
+        fetch(baseUrl + "/users/" + post.authorId + "/posts/" + post.postId, {
             method: "DELETE",
             headers: {
                 Authorization: `Bearer ${userToken}`,
@@ -135,7 +147,6 @@ export const DBMethods = ({ children }) => {
             headers: {
                 Authorization: `Bearer ${userToken}`,
             },
-            body: JSON.stringify(editComment),
         })
             .then(response => {
                 if (!response.ok) {
@@ -160,9 +171,10 @@ export const DBMethods = ({ children }) => {
     const editPost = function (editedPost) {
         const userToken = localStorage.getItem('userToken');
         fetch(baseUrl + '/users/' + editedPost.authorId + '/posts/' + editedPost.postId, {
-            method: "PUT",
+            method: "PATCH",
             headers: {
                 Authorization: `Bearer ${userToken}`,
+                'Content-Type': 'application/json',
             },
             body: JSON.stringify(editedPost),
         })
@@ -181,12 +193,13 @@ export const DBMethods = ({ children }) => {
     };
 
     const throwHttpError = function (status) {
-        if (status === 401) {
+        /*if (status === 401) {
             throw new Error('UNAUTHORIZED ATTEMPT')
         }
         else {
             throw new Error('HTTP ERROR')
-        }
+        }*/
+        navigate('/login', { state: { error: 'yes'} });
     }
 
     const catchHttpError = function (e) {
@@ -219,13 +232,14 @@ export const DBMethods = ({ children }) => {
         var result = userToken;
         if (result != '') {
             localStorage.setItem('userToken', userToken)
-            return {userName: loginInfo.userName, userId: decodedPayload.userId};
+            return { userName: loginInfo.userName, userId: decodedPayload.userId };
         }
         return null;
 
     };
 
     const fetchPosts = () => {
+        const userToken = localStorage.getItem('userToken');
         fetch(baseUrl + '/posts', {
             headers: {
                 Authorization: `Bearer ${userToken}`,
@@ -244,6 +258,7 @@ export const DBMethods = ({ children }) => {
     };
 
     const fetchUsersPosts = (userId) => {
+        const userToken = localStorage.getItem('userToken');
         fetch(
             baseUrl + "/users/" + userId + "/posts",
             {
@@ -259,16 +274,31 @@ export const DBMethods = ({ children }) => {
                 return response.json();
             })
             .then(data => {
-                const posts = data.posts;
+                const posts = data;
                 setPostList(posts);
             })
             .catch(catchHttpError);
     };
 
+    const addFriend = async (userId) => {
+        const userToken = localStorage.getItem('userToken');
+        console.log("TOKEN??? ", userToken);
+        var response = await fetch(baseUrl + "/users/" + userId + "/friends",
+            {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${userToken}`,
+                }
+            });
+    if (!response.ok) {
+    }
+    }
+
     const contextValue = {
         addUser,
         doesUserExist,
         loginUser,
+        getUser,
         addPost,
         removePost,
         editPost,
@@ -280,6 +310,7 @@ export const DBMethods = ({ children }) => {
         changeNightMode,
         fetchPosts,
         fetchUsersPosts,
+        addFriend,
     };
 
     return (
