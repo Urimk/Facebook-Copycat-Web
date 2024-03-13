@@ -21,13 +21,18 @@
 /* Styling for the top right buttons */
 .topRightButtons {
   position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 10px;
   top: 0;
   right: 0;
 }
 
 /* Styling for the logout and night mode buttons */
 .logoutBtn,
-.nightModeBtn {
+.nightModeBtn,
+.editUserBtn {
   width: 30px;
   height: 30px;
   cursor: pointer;
@@ -41,6 +46,10 @@
 
 /* Additional styles for the night mode button */
 .nightModeBtn {
+  fill: #000;
+}
+
+.editUserBtn{
   fill: #000;
 }
 

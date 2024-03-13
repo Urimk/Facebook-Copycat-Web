@@ -50,6 +50,11 @@ const Register = () => {
     }
   };
 
+  const usernameExist = () => {
+    setShowPopup(true);
+    setErrors({ userNameError: 'Username is already taken' });
+  }
+
 
   const handleBlur = (e) => {
     const { name, value } = e.target;
@@ -81,14 +86,10 @@ const Register = () => {
     if (Object.values(errors).some((error) => error !== '')) {
       setShowPopup(true);
     } else {
-      console.log(doesUserExist(formData.userName));
-      if (doesUserExist(formData.userName)) {
-        setShowPopup(true);
-        setErrors({ userNameError: 'Username is already taken' });
-      } else {
-        const newUser = { ...formData, userPfp: pfpImage };
-        console.log(newUser);
-        if (addUser(newUser)) {
+      const newUser = { ...formData, userPfp: pfpImage };
+      console.log(newUser);
+      addUser(newUser, usernameExist).then((userExist) => {
+        if (userExist) {
 
           navigate('/login');
 
@@ -101,7 +102,8 @@ const Register = () => {
           });
           setErrors({});
         }
-      }
+      })
+
     };
   }
 

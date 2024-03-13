@@ -20,7 +20,7 @@ const Login = () => {
 
   const attemptLogin = async function () {
     var loginInfo = { 'userName': usernameBox.current.value, "userPass": passwordBox.current.value }
-    var connectedUser = await loginFunc(loginInfo);
+    var connectedUser = await loginFunc(loginInfo, wrongLogin);
     if (connectedUser != null) {
       //authentication was successful
       navigate("/feed", { state: { user: connectedUser } })
@@ -31,6 +31,12 @@ const Login = () => {
       }
 
     }
+  }
+
+  const wrongLogin = () => {
+ if (wrongInfo.current) {
+        wrongInfo.current.classList.remove('hidden');
+      }
   }
 
 
