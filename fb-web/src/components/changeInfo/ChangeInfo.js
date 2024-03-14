@@ -10,6 +10,7 @@ const ChangeInfo = () => {
 
     const { nightMode, changeNightMode } = useContext(DBContext);
     const editUser = useContext(DBContext).editUser;
+    const deleteAccount = useContext(DBContext).deleteAccount;
     const { state } = useLocation();
     const connectedUser = state ? state.user : null;
     const navigate = useNavigate();
@@ -43,13 +44,13 @@ const ChangeInfo = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        const editedUser = { ... connectedUser, userNick: formData.userNick, userPfp: pfpImage };
+        const editedUser = { ...connectedUser, userNick: formData.userNick, userPfp: pfpImage };
         editUser(editedUser).then(() => {
-                navigate('/feed', { state: { user: connectedUser } });
-                setFormData({
-                    userNick: '',
-                    userPfp: '',
-                });
+            navigate('/feed', { state: { user: connectedUser } });
+            setFormData({
+                userNick: '',
+                userPfp: '',
+            });
         })
 
     };
@@ -78,18 +79,24 @@ const ChangeInfo = () => {
                     style={{ background: nightMode ? '#0875af' : '', color: nightMode ? '#FFF' : '' }}
                 />
                 <div className="edit_user_preview">
-                <label id="upload_edit_pic">
-                    Profile Picture:
-                    <input id="upload_button" type="file" accept="image/*" onChange={handleImageUpload} />
-                    <label htmlFor="upload_button" id="inner_upload_button">
-                        Select File
+                    <label id="upload_edit_pic">
+                        Profile Picture:
+                        <input id="upload_button" type="file" accept="image/*" onChange={handleImageUpload} />
+                        <label htmlFor="upload_button" id="inner_upload_button">
+                            Select File
+                        </label>
                     </label>
-                </label>
-                {pfpImage && (
-                    <div>
-                        <img id="pfp_edit_preview" src={pfpImage} />
-                    </div>)}
-                    </div>
+
+                    
+                    {pfpImage && (
+                        <div>
+                            <img id="pfp_edit_preview" src={pfpImage} />
+                        </div>)}
+
+                </div>
+                <button onClick={() => deleteAccount(connectedUser.userId)}>
+                        Delete Account
+                    </button>
                 <button type="submit" id="register_button">
                     Save changes
                 </button>

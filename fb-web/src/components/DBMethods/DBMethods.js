@@ -329,6 +329,38 @@ export const DBMethods = ({ children }) => {
         return response;
     }
 
+    const deleteAccount = async (userId) => {
+        const userToken = localStorage.getItem('userToken');
+        var response = await fetch(baseUrl + "/users/" + userId,
+            {
+                method: 'DELETE',
+                headers: {
+                    Authorization: `Bearer ${userToken}`,
+                }
+            });
+        if (!response.ok) {
+            return false;
+        }
+        return true;
+
+    }
+
+    const acceptFriend = async (userId, friendId) => {
+        const userToken = localStorage.getItem('userToken');
+        var response = await fetch(baseUrl + "/users/" + userId + '/friends/' + friendId,
+            {
+                method: 'PATCH',
+                headers: {
+                    Authorization: `Bearer ${userToken}`,
+                }
+            });
+        if (!response.ok) {
+            return false;
+        }
+        return true;
+
+    }
+
     const contextValue = {
         addUser,
         editUser,
@@ -348,6 +380,8 @@ export const DBMethods = ({ children }) => {
         fetchUsersPosts,
         addFriend,
         getFriends,
+        acceptFriend,
+        deleteAccount,
     };
 
     return (

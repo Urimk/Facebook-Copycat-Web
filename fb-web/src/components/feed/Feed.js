@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 import PostItem from "../postItem/PostItem";
+import FriendRequests from "../friendsRequests/FriendsRequests";
 import { ReactComponent as LogoutBtn } from '../../postactions/logout-2-svgrepo-com.svg'
 import { ReactComponent as NightModeBtn } from '../../postactions/night-svgrepo-com.svg'
 import './Feed.css'
@@ -8,6 +9,7 @@ import SubmitPost from "../submitPost/SubmitPost";
 import defaultPfp from '../../postactions/profile-picture-svgrepo-com.svg'
 import { ReactComponent as AddFriendButton } from '../../postactions/add-friend-svgrepo-com.svg'
 import { ReactComponent as EditUserButton } from '../../postactions/edit-user-left-8-svgrepo-com.svg'
+import { ReactComponent as FriendsButton } from '../../postactions/people-nearby-svgrepo-com.svg'
 import { DBContext } from "../DBMethods/DBMethods";
 
 
@@ -27,6 +29,7 @@ const Feed = () => {
     const pfpRef = useRef(null);
     const username = useRef(null);
     const addFriendBtn = useRef(null);
+    const [showRequests, setShowRequest] = useState(false)
     const [isFriends, setIsFriends] = useState(false);
 
     const getFeedPosts = () => {
@@ -75,7 +78,7 @@ const Feed = () => {
                 if (friends) {
                     //check if connected user is friend of wall user
                     if (wallId) {
-                        const areFriends = friends.some(friend => friend === wallId);
+                        const areFriends = friends.some(friend => friend.userId == wallId);
                         setIsFriends(areFriends || wallId == connectedUser.userId);
                     }
                     else {
@@ -89,6 +92,8 @@ const Feed = () => {
 
     if (connectedUser != null) {
         return (<div className="feed" style={{ background: nightMode ? '#0060df' : '' }}>
+            { showRequests && (
+            <FriendRequests connectedUser={connectedUser}/>)}
             <div className="logo" style={{ color: nightMode ? '#000' : '', cursor: 'pointer' }} onClick={ () => {navigate("/feed", { state: { user: connectedUser } })}}>Facebook</div>
             <div className="userHeader">
                 <img ref={pfpRef} className="pfp-image" src={connectedUser.userPfp != '' ? connectedUser.userPfp : defaultPfp} />
@@ -107,6 +112,7 @@ const Feed = () => {
                 <LogoutBtn className="logoutBtn" onClick={() => navigate("/login")} />
                 <NightModeBtn className="nightModeBtn" onClick={toggleNightMode} />
                 <EditUserButton className='editUserBtn' onClick={() => {navigate("/editUser", { state: { user: connectedUser } })}} />
+                <FriendsButton className='friendsBtn' onClick={() => {setShowRequest(!showRequests); console.log("HELLO??")}}/>
             </div>
             {isFriends ? (<div className="posts">
                 {
