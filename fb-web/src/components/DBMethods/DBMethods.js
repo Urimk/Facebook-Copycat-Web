@@ -10,7 +10,7 @@ export const DBMethods = ({ children }) => {
     const navigate = useNavigate()
 
     //db methods
-    const addUser = async function (user) {
+    const addUser = async function (user, usernameExist) {
         var response = await fetch(baseUrl + '/users', {
             method: 'POST',
             headers: {
@@ -20,7 +20,8 @@ export const DBMethods = ({ children }) => {
 
         });
         if (!response.ok) {
-            throwHttpError(response.status);
+            throwHttpError('register', usernameExist);
+            return false;
         }
         return true;
     };
@@ -37,6 +38,21 @@ export const DBMethods = ({ children }) => {
         }
         response = await response.json();
         return response;
+    }
+
+    const editUser = async function (user) {
+        const userToken = localStorage.getItem('userToken');
+        var response = await fetch(baseUrl + '/users/' + user.userId, {
+            method: 'PATCH',
+            headers: {
+                Authorization: `Bearer ${userToken}`,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(user)
+        })
+        if (!response.ok) {
+            throwHttpError()
+        }
     }
 
     const addPost = async function (post, userId) {
@@ -192,14 +208,18 @@ export const DBMethods = ({ children }) => {
             .catch(catchHttpError);
     };
 
-    const throwHttpError = function (status) {
+    const throwHttpError = function (status, failCallback) {
         /*if (status === 401) {
             throw new Error('UNAUTHORIZED ATTEMPT')
         }
         else {
             throw new Error('HTTP ERROR')
         }*/
-        navigate('/login', { state: { error: 'yes'} });
+        if (status == 'login' || status == 'register') {
+            failCallback();
+            return;
+        }
+        navigate('/login', { state: { error: 'yes' } });
     }
 
     const catchHttpError = function (e) {
@@ -215,7 +235,7 @@ export const DBMethods = ({ children }) => {
         return false;
     };
 
-    const loginUser = async function (loginInfo) {
+    const loginUser = async function (loginInfo, loginFailed) {
         const response = await fetch(baseUrl + "/tokens", {
             method: "POST",
             headers: {
@@ -224,7 +244,8 @@ export const DBMethods = ({ children }) => {
             body: JSON.stringify({ userName: loginInfo.userName, userPass: loginInfo.userPass }),
         })
         if (!response.ok) {
-            throwHttpError(response.status);
+            throwHttpError('login', loginFailed);
+            return;
         }
         userToken = (await response.json()).token;
         // first part of the token is a payload with user id
@@ -282,7 +303,6 @@ export const DBMethods = ({ children }) => {
 
     const addFriend = async (userId) => {
         const userToken = localStorage.getItem('userToken');
-        console.log("TOKEN??? ", userToken);
         var response = await fetch(baseUrl + "/users/" + userId + "/friends",
             {
                 method: 'POST',
@@ -290,12 +310,60 @@ export const DBMethods = ({ children }) => {
                     Authorization: `Bearer ${userToken}`,
                 }
             });
-    if (!response.ok) {
+        if (!response.ok) {
+        }
     }
+
+    const getFriends = async (userId) => {
+        const userToken = localStorage.getItem('userToken');
+        var response = await fetch(baseUrl + "/users/" + userId + "/friends",
+            {
+                headers: {
+                    Authorization: `Bearer ${userToken}`,
+                }
+            });
+        if (!response.ok) {
+            return false;
+        }
+        response = await response.json()
+        return response;
+    }
+
+    const deleteAccount = async (userId) => {
+        const userToken = localStorage.getItem('userToken');
+        var response = await fetch(baseUrl + "/users/" + userId,
+            {
+                method: 'DELETE',
+                headers: {
+                    Authorization: `Bearer ${userToken}`,
+                }
+            });
+        if (!response.ok) {
+            return false;
+        }
+        return true;
+
+    }
+
+    const acceptFriend = async (userId, friendId) => {
+        const userToken = localStorage.getItem('userToken');
+        var response = await fetch(baseUrl + "/users/" + userId + '/friends/' + friendId,
+            {
+                method: 'PATCH',
+                headers: {
+                    Authorization: `Bearer ${userToken}`,
+                }
+            });
+        if (!response.ok) {
+            return false;
+        }
+        return true;
+
     }
 
     const contextValue = {
         addUser,
+        editUser,
         doesUserExist,
         loginUser,
         getUser,
@@ -311,6 +379,9 @@ export const DBMethods = ({ children }) => {
         fetchPosts,
         fetchUsersPosts,
         addFriend,
+        getFriends,
+        acceptFriend,
+        deleteAccount,
     };
 
     return (
