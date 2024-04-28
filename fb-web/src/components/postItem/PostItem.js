@@ -52,10 +52,15 @@ const PostItem = ({ post, connectedUser }) => {
         setContent(e.target.value)
     }
 
-    const saveEditedPost = () => {
+    const saveEditedPost = async () => {
+        const oldContent = post.content;
         post.content = content;
-        post.edited = true;
-        editPost(post)
+        //post.edited = true;
+        const status = await editPost(post)
+        if (!status) {
+            post.content = oldContent;
+            setContent(oldContent);
+        }
         setIsEditing(false)
     }
 

@@ -65,6 +65,11 @@ export const DBMethods = ({ children }) => {
             },
             body: JSON.stringify(post),
         })
+        if (response.status == 403) {
+            // http forbidden- a url in this post was blocked
+            alert('The post was not submitted because it contained a blocked url');
+            return;
+        }
         if (!response.ok) {
             throwHttpError(response.status);
         }
@@ -184,7 +189,8 @@ export const DBMethods = ({ children }) => {
 
     };
 
-    const editPost = function (editedPost) {
+    const editPost = async function (editedPost) {
+        return new Promise((resolve, reject) => {
         const userToken = localStorage.getItem('userToken');
         fetch(baseUrl + '/users/' + editedPost.authorId + '/posts/' + editedPost.postId, {
             method: "PATCH",
@@ -200,12 +206,20 @@ export const DBMethods = ({ children }) => {
                     const updatedPosts = postsList.map((post) =>
                         post.postId == editedPost.postId ? editedPost : post);
                     setPostList(updatedPosts);
+                    resolve(true);
                 }
                 else {
+                    if (response.status == 403) {
+                        // http forbidden- a url in this post was blocked
+                        alert('The post was not submitted because it contained a blocked url');
+                        resolve(false);
+                    }
+                    reject(false);
                     throwHttpError(response.status);
                 }
             })
             .catch(catchHttpError);
+        });
     };
 
     const throwHttpError = function (status, failCallback) {
@@ -217,6 +231,9 @@ export const DBMethods = ({ children }) => {
         }*/
         if (status == 'login' || status == 'register') {
             failCallback();
+            return;
+        }
+        if (status == 403) {
             return;
         }
         navigate('/login', { state: { error: 'yes' } });
